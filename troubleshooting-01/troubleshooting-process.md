@@ -42,15 +42,15 @@ flowchart TD
 
 ## 📍 Sumário
 
-* ### [Passos da resolução](#passos)
-  * #### [1. Definição do problema](#1-definicao-problema)
-  * #### [2. Informações detalhadas](#2-informacoes-detalhadas)
-  * #### [3. Identificação da provável causa](#identificacao-da-provavel-causa)
-  * #### [4. Plano para a resolução](#plano-para-a-solucao)
-  * #### [5. Implementar o plano](#implementar-plano)
-  * #### [6. Observar Resultados & Verificar](#observar-resultados-verificar)
-  * #### [7. O problema foi resolvido?](#problema-resolvido)
-* ### [Referências](#referencias)
+* **[Passos da resolução](#passos)**
+  * **[1. Definição do problema](#1-definicao-problema)**
+  * **[2. Informações detalhadas](#2-informacoes-detalhadas)**
+  * **[3. Identificação da provável causa](#identificacao-da-provavel-causa)**
+  * **[4. Plano para a resolução](#plano-para-a-solucao)**
+  * **[5. Implementar o plano](#implementar-plano)**
+  * **[6. Observar Resultados & Verificar](#observar-resultados-verificar)**
+  * **[7. O problema foi resolvido?](#problema-resolvido)**
+* **[Referências](#referencias)**
 
 ---
 
@@ -288,7 +288,7 @@ Uma matriz de testes fornece de forma mais rápida e resumida os resultados dos 
 | **Bateria Principal (via SO)** | Degradação química, perda de capacidade ou falha reportada. | Consultar diagnóstico/relatório de energia do Windows observando capacidade informada e avisos. |  Capacidade energética em 35%. | ❌ Falha |
 | **Carregador** | Mau contato, avaria no isolamento ou rompimento dos fios, tensão fora do normal. | Inspeção visual, aferição da tensão com multímetro. | Visualmente íntegro e tensão normal. | ✅ OK |
 | **Nova Bateria Principal** | Bateria antiga no fim da vida útil. | Retirar bateria principal, conferir especificações e substituir por unidade compatível. Verificar se operação com o notebook e salvamento de configurações da BIOS está normal. | Operação normal e salva configurações da BIOS. | ✅ OK |
-| **Bateria CMOS** | Tensão baixa comprometendo o relógio/BIOS. | Medir tensão da bateria CMOS e substituir por célula nova se abaixo do valor nominal. | Tensão nominal em 0 V. | ❌ Falha |
+| **Bateria CMOS** | Tensão baixa comprometendo o relógio/BIOS. | Medir tensão da bateria CMOS e substituir por célula nova se abaixo do valor nominal. | Tensão em 0 V. | ❌ Falha |
 | **Nova Bateria CMOS** | Perda de retenção com tensão nominal abaixo. | Testar com outra célula CMOS nova. | Configurações da BIOS não preservadas. | ❌ Falha |
 
 > [!IMPORTANT]
@@ -296,8 +296,7 @@ Uma matriz de testes fornece de forma mais rápida e resumida os resultados dos 
 
 ### 1. Reset da Bateria
 
-Seguindo o plano, realizou-se o reset da bateria. Para tal procedimento, um objeto recomendado a ser introduzido é um clipe de papel (de preferência com o arame com uma ponta reta). O equipamento deve estar desconectado do adaptador de 
-energia e toatalmente desligado. O clipe deve ser inserido até alcançar o componente (que nesse caso não é um botão que dá para sentir "clique" ao pressionar) e pressionado (sem forçar) por 5 segundos. Depois, esperar mais alguns segundos, para dissipar energia, e então conectar a fonte ao notebook e ligá-lo.
+Seguindo o plano, realizou-se o reset da bateria. Para tal procedimento, um objeto recomendado a ser introduzido é um clipe de papel (de preferência com o arame com uma ponta reta). O equipamento deve estar desconectado do adaptador de energia e totalmente desligado. O clipe deve ser inserido até alcançar o componente (que nesse caso não é um botão que dá para sentir "clique" ao pressionar) e pressionado (sem forçar) por 5 segundos. Depois, esperar mais alguns segundos, para dissipar energia, e então conectar a fonte ao notebook e ligá-lo.
 
 >[!WARNING]
 > Pressionar apenas um pouco. Pois o componente é tátil não um botão e apesar de não sentir o "clique", ele funciona sem pressão excessiva. Forçá-lo pode deformá-lo.
@@ -356,7 +355,7 @@ Tecla Windows > digitar "prompt de comando" > botão direito > "Executar como ad
 A imagem abaixo mostra o maior indicativo de que a bateria estava no fim da vida útil. A capacidade energética em mWh (miliwatt-hora) informada da última carga total apontava em cerca de 35% (12994 mWh) do total (37 mWh). Um desgaste de 24006 mWh (60%).
 
 <div align="center">
-  <br />
+  <bxr />
   <img
     src="images/12-result-software-gerenc-bat.png"
     alt="Destaque do diagnóstico do comando 'powercfg /energy' em que mostra 12994 mWh de capacidade energética retida na útima carga total."
@@ -441,8 +440,7 @@ Antes de qualquer intervenção de desmontagem do notebook, devem ser seguidos c
 
 > [!WARNING]
 >
-> **🛡️ Segurança e Preparação da Bancada 🛡️**
-> --- 
+> **🛡️ Segurança e Preparação da Bancada 🛡️** 
 >
 > - ⚠️ **Protocolo de Segurança Eletrostática (ESD):** 
 >   - Desligar completamente o notebook.
@@ -479,6 +477,8 @@ Antes de qualquer intervenção de desmontagem do notebook, devem ser seguidos c
 >       - tipo de rosca.
 >   - Agrupar parafusos semelhantes, mas de posições diferentes, em compartimentos distintos.
 
+#### 4.1 Desmontagem
+
 Realizado o procedimento de ficar descalço e segurar em um objeto metálico aterrado, como não havia nenhum equipamento ESD até então, realizou-se o início da abertura do aparelho adotando juntamente todas as outras medidas essenciais. O notebook foi colocado em cima da manta para não riscar então foram sendo retirados os parafusos (mais de 10) e colocados no compartimento próprio da manta para que não fossem perdidos.
 
 <div align="center">
@@ -512,7 +512,7 @@ Após retirar os parafusos visíveis deu-se o início do processo de alavancagem
 
 Ainda com todos os parafusos retiradas, a tampa inferior estava esbarrando nas entradas USB e demais. Isso ocorreu porque foi tentado retirar levantando uniformemente, mas há um jeito correto de tirar que foi descoberto. Como de um lado ele tinha apenas uma USB e a entrada do plugue de energia, tentou-se encaixar completamente todo o lado oposto para levantar esse. Passou-se pela porta USB e pela entrada de energia e logo já se pôde levantar este lado e o outro, onde se tinha mais portas. Mas, como sempre, tendo o cuidado, e depois de ter consultado uma referência para a desmontagem diante das experiências anteriores, já se tinha noção de que logo que fosse levantada a carcaça teria de desconectar com **cuidado o conector do alto-falante**. Os dois alto-falantes ficam presos na tampa inferior e por um fio fino é conectado na placa. Por isso é sempre recomendado manusear com cuidado e calma, um movimento brusco poderia romper o fio e criaria outro problema.
 
-<!-- TODO: continuar aqui -->
+#### 4.2 Troca da bateria principal
 
 Uma vez tendo acesso à placa, depois de desconectar o fio dos alto-falantes, o primeiro passo deve ser desconectar a bateria. Com ela em mãos foi verificado:
 - **tamanho, formato e conexão com a placa;**
@@ -521,33 +521,78 @@ Uma vez tendo acesso à placa, depois de desconectar o fio dos alto-falantes, o 
 - capacidade de carga elétrica (2500 mAh);
 - capacidade energética (37 Wh);
 
+Os em destaque acima são os que tem maior importância na escolha da nova ou que devem ser iguais ou mais próximos possíveis da original. Uma diferente fisicamente pode impedir o fechamento da tampa traseira ou nem conectar. A tensão diferente pode comprometer o circuito ou não funcionar corretamente, ou nem ligar, se abaixo da tensão original. O fabricante também pode fornecer uma tolerância do quanto acima ou abaixo de um valor é compatível.
+
+> [!NOTE]
+>
+> O regra mais segura é adquirir uma nova o mais próximo possível da original. Mas não significa que "todos os números" devem ser exatamente iguais. Abaixo está uma tabela para se ter noção sobre algumas especificações.
+>
+> | Característica | Recomendação |
+> | :--- | :--- |
+> | Modelo / part number |	Igual ou explicitamente compatível |
+> | Química |	Preferencialmente igual |
+> | Tensão nominal (V) |	Igual |
+> | Tensão máxima de carga |	Compatível |
+> | Conector e pinagem |	Iguais e compatíveis |
+> | Dimensões físicas |	Iguais ou compatíveis com o compartimento |
+> | Capacidade (mAh)	| Igual ou diferente, desde que homologada/compatível |
+> | Energia (Wh)	| Igual ou maior, desde que compatível |
+> | Circuito de gerenciamento (BMS)	| Compatível |
+
+> [!TIP]
+>
+> É preferível comparar baterias pela energia em Wh, pois essa unidade já considera a tensão (V) e a capacidade de carga (Ah), permitindo comparar diretamente a quantidade de energia armazenada sem precisar analisar essas duas grandezas separadamente.
+>
+> * **Wh = A * h * V**
+
+> [!CAUTION]
+>
+> Wh facilita comparar a energia, mas não substitui a verificação de compatibilidade de tensão, química, formato e especificações elétricas. Duas baterias com os mesmos Wh não são necessariamente intercambiáveis.
+
+A melhor encontrada na cotação, em relação a preço e a confiabilidade da marca, foi uma da bringIT de 500 mAh a menos. Esse _tradeoff_ em relação a comodidade e autonomia valeu a pena, pois antes o usuário não tinha nenhum dos dois, ou seja, mesmo com a capacidade um pouco menor (20%) será vantajoso não precisar estar todo momento na tomada e ainda com o risco de perder algum trabalho caso acabasse a energia da casa.
+
 <div align="center">
   <br />
   <img
     src="images/17-baterias.png"
-    alt="Texto"
+    alt="Bateria antiga e nova bateria com suas especificações em destaque, mostrando que a única diferença é no mAh e consequentemente no Wh."
     width="500"
   />
   <br />
-  <sub><i>Imagem 17 — Texto.</i></sub>
+  <sub><i>Imagem 17 — Comparativo das especificações da antiga bateria e da sua substituta.</i></sub>
   <p>&nbsp;</p>
 </div>
 
+Dias depois, com a chegada da encomenda, foi averiguado, primeiramente o estado. Por inspeção visual, foi verificado se estava em boas condições, se havia sinal de curto, se fios e conexões estavam íntegros, se as especificações da etiqueta eram as do anúncio e principalmente, se encaixava. A única diferença notada da original era que essa nova tinha as cores diferentes nos fios do meio (provavelmente de comunicação), o que não significa incompatibilidade, mas sim apenas a padronização que o fabricante adota, e eram um pouco mais grossos, isso é até vantagem, se encaixa normal, porque significa menor resistência elétrica.
 
+> [!TIP]
+> Filmar a abertura da encomenda pode agilizar a comprovação de problema com o produto no processo de devolução, caso precise.
+
+<!-- TODO: continuar aqui -->
+
+#### 4.3 Teste com nova bateria
+
+Posicionada a nova bateria seguindo como a original estava, com uma leve torcida na fiação, seguiu-se para os testes e em paralelo, a calibragem dela. Economiza-se tempo se apenas os parafuso essenciais forem reposicionados, para que se for necessário 
+
+#### 4.4 Troca da bateria CMOS
+
+Enquanto aguardando a nova bateria encomendada, foi trocada a pilha CMOS (CR2032), aqui na documentação chamada na maior parte das vezes de "bateria CMOS" para mais facilidade. Feita a aferição da tensão (mesma configuração do multímetro), apresentava 0 V, então foi substituída e realizou-se o teste de salvamento, que não havia necessidade por se um componente que estando ruim causa problema, mas por curiosidade e para confirmação se realizou o teste do salvamento das configurações. O resultado foi que mesmo com a energia da célula circulando pela placa, não salvava.
+
+Uma pesquisa foi feita para se ter uma resposta acerca disso, entender o porquê e se possível solucionar. Dois vídeos do canal "Disk Rekuperar - Rodrigo Lacerda" (https://www.youtube.com/watch?v=WaeN5INrzFE e https://www.youtube.com/watch?v=xP1v34YLTew) abordaram algumas possibilidades. Pode ser um diodo, o cristal de 32 kHz, dentre outras causas. Logo, a solução desse defeito secundário exigiria muito provavelmente soldagem na placa. Portanto, **decisão da delimitação de escopo por análise de risco-benefício (triage / contenção segura) foi não intervir nesse problema secundário**.
 
 <div align="center">
   <br />
   <img
     src="images/18-circuito-cmos-rtc.jpg"
-    alt="Texto"
+    alt="Região da placa do notebook onde fica alojada a pilha CR2032"
     width="500"
   />
   <br />
-  <sub><i>Imagem 18 — Texto.</i></sub>
+  <sub><i>Imagem 18 — Circuito RTC (Real-Time Clock) / Circuito CMOS.</i></sub>
   <p>&nbsp;</p>
 </div>
 
-
+No entanto, pode ser o funcionamento normal 
 
 <div align="center">
   <br />
@@ -585,6 +630,9 @@ Uma vez tendo acesso à placa, depois de desconectar o fio dos alto-falantes, o 
   <p>&nbsp;</p>
 </div>
 
+> [!IMPORTANT]
+> **Decisão Técnica — Não intervenção em defeito secundário:**  
+> O defeito observado não afeta a estabilidade, a segurança nem o uso principal do dispositivo. Como sua correção demandaria provavelmente retrabalho invasivo com soldagem — fora do escopo seguro para este atendimento — priorizou-se a preservação da integridade da placa após a resolução da falha principal pela troca da bateria principal.
 
 <a id="observar-resultados-verificar"></a>
 
@@ -629,9 +677,9 @@ Uma vez tendo acesso à placa, depois de desconectar o fio dos alto-falantes, o 
 
 - Resposta da Acer sobre a troca da bateria CMOS: https://community.acer.com/pt/kb/articles/14725-substituicao-da-bateria-cmos 
 
-- Um problema que pode ocorrer no circuito da bateria CMOS:   https://www.youtube.com/watch?v=WaeN5INrzFE 
+- Estudo do circuito RTC (Real Time Clock): https://www.youtube.com/watch?v=WaeN5INrzFE 
 
-- Problema parecido de não estar guardando as configurações da BIOS: https://www.youtube.com/watch?v=xP1v34YLTew&t=2680s 
+- Problema parecido de não estar guardando as configurações da BIOS: https://www.youtube.com/watch?v=xP1v34YLTew 
 
 - Vídeo sobre como verificar o cabo de alimentação e a bateria CMOS com multímetro: https://www.youtube.com/watch?v=ZKvkLKaF8tk 
 

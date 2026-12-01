@@ -546,7 +546,6 @@ Os em destaque acima são os que tem maior importância na escolha da nova ou qu
 > * **Wh = A * h * V**
 
 > [!CAUTION]
->
 > Wh facilita comparar a energia, mas não substitui a verificação de compatibilidade de tensão, química, formato e especificações elétricas. Duas baterias com os mesmos Wh não são necessariamente intercambiáveis.
 
 A melhor encontrada na cotação, em relação a preço e a confiabilidade da marca, foi uma da bringIT de 500 mAh a menos. Esse _tradeoff_ em relação a comodidade e autonomia valeu a pena, pois antes o usuário não tinha nenhum dos dois, ou seja, mesmo com a capacidade um pouco menor (20%) será vantajoso não precisar estar todo momento na tomada e ainda com o risco de perder algum trabalho caso acabasse a energia da casa.
@@ -565,14 +564,48 @@ A melhor encontrada na cotação, em relação a preço e a confiabilidade da ma
 
 Dias depois, com a chegada da encomenda, foi averiguado, primeiramente o estado. Por inspeção visual, foi verificado se estava em boas condições, se havia sinal de curto, se fios e conexões estavam íntegros, se as especificações da etiqueta eram as do anúncio e principalmente, se encaixava. A única diferença notada da original era que essa nova tinha as cores diferentes nos fios do meio (provavelmente de comunicação), o que não significa incompatibilidade, mas sim apenas a padronização que o fabricante adota, e eram um pouco mais grossos, isso é até vantagem, se encaixa normal, porque significa menor resistência elétrica.
 
+Posicionada a nova bateria seguindo como a original estava, com uma leve torcida na fiação, seguiu-se para os testes e em paralelo, a calibragem dela. 
+
 > [!TIP]
 > Filmar a abertura da encomenda pode agilizar a comprovação de problema com o produto no processo de devolução, caso precise.
 
-<!-- TODO: continuar aqui -->
-
 #### 4.3 Teste com nova bateria
 
-Posicionada a nova bateria seguindo como a original estava, com uma leve torcida na fiação, seguiu-se para os testes e em paralelo, a calibragem dela. Economiza-se tempo se apenas os parafuso essenciais forem reposicionados, para que se for necessário 
+<!-- TODO: continuar aqui -->
+
+Fechada a tampa traseira, deixou-se carregando por menos de uma hora e logo a luz indicadora de carga passou de laranja a azul, indicando carregado. Ligando o notebook, fora configurada a BIOS e então ele encontrou o SO. A porcentagem indicava mais de 90% e ele funcionava desconectado. Bons indícios de não rejeição do novo componente. Mas nas próximas inicializações, uma vez já configurado, se estiver funcionando corretamente, não será necessário intervir mais. 
+
+> [!TIP]
+> Economiza-se tempo se apenas os parafuso essenciais forem reposicionados, geralmente os das quinas da estrutura. Se não der certo, será fácil desmontar de novo.
+
+A calibragem da bateria é um procedimento destinado a corrigir possíveis imprecisões na estimativa do nível de carga apresentada pelo sistema. O processo consiste em realizar uma carga completa, seguida de uma descarga controlada até o limite crítico de operação do notebook e, posteriormente, uma nova carga completa. Esse procedimento permite que o sistema de gerenciamento da bateria ajuste suas referências de carga e descarga, melhorando potencialmente a precisão da indicação de carga restante.
+
+**Procedimento realizado:**
+1. A bateria foi carregada até 100%.
+2. O notebook foi utilizado com alimentação pela bateria, permitindo sua descarga até o nível crítico, quando ocorreu o desligamento ou a hibernação automática.
+3. O carregador foi reconectado, e a bateria foi recarregada até 100%.
+4. Após a conclusão do carregamento, o comportamento e a indicação de carga da bateria foram verificados.
+
+**Cuidados durante o procedimento:**
+- Os arquivos e trabalhos em andamento devem ser salvos antes de iniciar a descarga.
+- A bateria deve ser previamente inspecionada quanto a danos físicos, deformações ou aquecimento anormal.
+- Deve-se evitar a descarga profunda forçada e tentativas repetidas de ligar o notebook após o desligamento por bateria baixa.
+- O procedimento deve ser realizado em ambiente ventilado, evitando temperaturas elevadas.
+- A calibragem não recupera a capacidade química perdida pelo envelhecimento da bateria; seu objetivo é melhorar a precisão da estimativa de carga.
+
+A calibragem é recomendada quando há indícios de inconsistência na indicação de carga ou quando o fabricante orienta sua realização, não sendo necessária como rotina frequente de manutenção.
+
+
+
+Recomenda-se considerar a calibragem quando:
+Situação	Recomendação
+Percentual de carga inconsistente	Calibragem pode ajudar
+Notebook desliga antes de chegar ao percentual crítico esperado	Calibragem pode ajudar
+Bateria permaneceu muito tempo sem ser utilizada	Pode ser recomendável
+Notebook passou longos períodos conectado à tomada	Pode ser recomendável, se houver imprecisão
+Bateria recém-substituída	Não é necessariamente exigida; verificar recomendação do fabricante
+Bateria apresenta desgaste elevado	Calibragem pode corrigir estimativa, mas não o desgaste
+Bateria estufada, superaquecendo ou danificada	Não calibrar; interromper o uso e providenciar avaliação/substituição
 
 #### 4.4 Troca da bateria CMOS
 

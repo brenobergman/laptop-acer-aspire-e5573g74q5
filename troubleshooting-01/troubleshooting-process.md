@@ -289,7 +289,7 @@ Uma matriz de testes fornece de forma mais rápida e resumida os resultados dos 
 | **Carregador** | Mau contato, avaria no isolamento ou rompimento dos fios, tensão fora do normal. | Inspeção visual, aferição da tensão com multímetro. | Visualmente íntegro e tensão normal. | ✅ OK |
 | **Nova Bateria Principal** | Bateria antiga no fim da vida útil. | Retirar bateria principal, conferir especificações e substituir por unidade compatível. Verificar se operação com o notebook e salvamento de configurações da BIOS está normal. | Operação normal e salva configurações da BIOS. | ✅ OK |
 | **Bateria CMOS** | Tensão baixa comprometendo o relógio/BIOS. | Medir tensão da bateria CMOS e substituir por célula nova se abaixo do valor nominal. | Tensão em 0 V. | ❌ Falha |
-| **Nova Bateria CMOS** | Perda de retenção com tensão nominal abaixo. | Testar com outra célula CMOS nova. | Configurações da BIOS não preservadas. | ❌ Falha |
+| **Nova Bateria CMOS** | Perda de retenção com tensão baixa. | Testar com outra célula CMOS nova. | Configurações da BIOS não preservadas. | ❌ Falha |
 
 > [!IMPORTANT]
 > Uma rápida análise na matriz já confirma que era a bateria principal mesmo e destaca para averiguar o porquê de a CMOS, mesmo nova, não manter as configurações. 
@@ -564,54 +564,66 @@ A melhor encontrada na cotação, em relação a preço e a confiabilidade da ma
 
 Dias depois, com a chegada da encomenda, foi averiguado, primeiramente o estado. Por inspeção visual, foi verificado se estava em boas condições, se havia sinal de curto, se fios e conexões estavam íntegros, se as especificações da etiqueta eram as do anúncio e principalmente, se encaixava. A única diferença notada da original era que essa nova tinha as cores diferentes nos fios do meio (provavelmente de comunicação), o que não significa incompatibilidade, mas sim apenas a padronização que o fabricante adota, e eram um pouco mais grossos, isso é até vantagem, se encaixa normal, porque significa menor resistência elétrica.
 
-Posicionada a nova bateria seguindo como a original estava, com uma leve torcida na fiação, seguiu-se para os testes e em paralelo, a calibragem dela. 
+Posicionada a nova bateria seguindo como a original estava, com uma leve torcida na fiação, seguiu-se para os testes e a calibragem dela (recomendado pelo fabricante). 
 
 > [!TIP]
 > Filmar a abertura da encomenda pode agilizar a comprovação de problema com o produto no processo de devolução, caso precise.
 
 #### 4.3 Teste com nova bateria
 
-<!-- TODO: continuar aqui -->
-
-Fechada a tampa traseira, deixou-se carregando por menos de uma hora e logo a luz indicadora de carga passou de laranja a azul, indicando carregado. Ligando o notebook, fora configurada a BIOS e então ele encontrou o SO. A porcentagem indicava mais de 90% e ele funcionava desconectado. Bons indícios de não rejeição do novo componente. Mas nas próximas inicializações, uma vez já configurado, se estiver funcionando corretamente, não será necessário intervir mais. 
+Fechada a tampa traseira, conectando os alto-falantes e voltando encaixando primeiramente um lado, que nem na abertura, deixou-se carregando por menos de uma hora e logo a luz indicadora de carga passou de laranja a azul, indicando carregado. Ligando o notebook, fora configurada a BIOS e então ele encontrou o SO. A porcentagem indicava mais de 90% e ele funcionava desconectado — bons indícios de não rejeição do novo componente. Mas nas próximas inicializações, uma vez já configurado, se estiver funcionando corretamente, não será necessário intervir mais.
 
 > [!TIP]
 > Economiza-se tempo se apenas os parafuso essenciais forem reposicionados, geralmente os das quinas da estrutura. Se não der certo, será fácil desmontar de novo.
 
-A calibragem da bateria é um procedimento destinado a corrigir possíveis imprecisões na estimativa do nível de carga apresentada pelo sistema. O processo consiste em realizar uma carga completa, seguida de uma descarga controlada até o limite crítico de operação do notebook e, posteriormente, uma nova carga completa. Esse procedimento permite que o sistema de gerenciamento da bateria ajuste suas referências de carga e descarga, melhorando potencialmente a precisão da indicação de carga restante.
+Seguindo a recomendação do fabricante (acompanhada na embalagem do produto) se realizou o processo de calibragem da bateria. Isso é um procedimento destinado a corrigir possíveis imprecisões na estimativa do nível de carga apresentada pelo sistema. O processo consiste em realizar uma carga completa, seguida de uma descarga controlada até o limite crítico de operação do notebook e, posteriormente, uma nova carga completa. Esse procedimento permite que o sistema de gerenciamento da bateria ajuste suas referências de carga e descarga, melhorando potencialmente a precisão da indicação de carga restante.
+
+> [!NOTE]
+> Recomenda-se considerar a calibragem quando:
+>
+> | Situação	| Recomendação |
+> | :--- | :--- |
+> | Percentual de carga inconsistente	| Calibragem pode ajudar |
+> | Notebook desliga antes de chegar ao percentual crítico esperado	| Calibragem pode ajudar |
+> | Bateria permaneceu muito tempo sem ser utilizada	| Pode ser recomendável |
+> | Notebook passou longos períodos conectado à tomada	| Pode ser recomendável, se houver imprecisão |
+> | Bateria recém-substituída	| Não é necessariamente exigida; verificar recomendação do fabricante | 
+> | Bateria apresenta desgaste elevado |	Calibragem pode corrigir estimativa, mas não o desgaste |
+> | Bateria estufada, superaquecendo ou danificada | Não calibrar; interromper o uso e providenciar avaliação/substituição |
+>
+> Neste caso foi pela recomendação do fabricante, provavelmente por ficar um tempo armazenado no estoque. 
+> * A calibragem não recupera a capacidade química perdida pelo envelhecimento da bateria; seu objetivo é melhorar a precisão da estimativa de carga.
+> * Não é recomendada quando há indícios de inconsistência na indicação de carga ou quando o fabricante orienta sua realização, não sendo necessária como rotina frequente de manutenção.
+
+> [!WARNING]
+> Cada tipo de química de bateria tem suas especificidades, podendo este procedimento ser até dispensável ou perigoso. Logo, tem de ser verificada a química e o que o fabricante recomenda fazer.
+> Neste caso é da bringIT e de química íons de lítio recarregável.
+> **Cuidados durante o procedimento:**
+> - Priorizar indicações do fabricante.
+> - Os arquivos e trabalhos em andamento devem ser salvos antes de iniciar a descarga.
+> - A bateria deve ser previamente inspecionada quanto a danos físicos, deformações ou aquecimento anormal.
+> - Deve-se evitar a descarga profunda forçada e tentativas repetidas de ligar o notebook após o desligamento por bateria baixa.
+> - O procedimento deve ser realizado em ambiente ventilado, evitando temperaturas elevadas.
+> - A descarga não deve ser forçada com atividades pesadas.
+> - A descarga, de preferência, deve ser realizada com o uso normal do equipamento ou com ele ocioso.
+
+> [!WARNING] 
+> Além disso, é preferível descargas e carregamentos contínuos. Logo, tem de estar configurado para nunca suspender e nunca hibernar se ficar ocioso e não interromper o carregamento.
 
 **Procedimento realizado:**
-1. A bateria foi carregada até 100%.
-2. O notebook foi utilizado com alimentação pela bateria, permitindo sua descarga até o nível crítico, quando ocorreu o desligamento ou a hibernação automática.
-3. O carregador foi reconectado, e a bateria foi recarregada até 100%.
-4. Após a conclusão do carregamento, o comportamento e a indicação de carga da bateria foram verificados.
+1. Configurado para não suspender ou hibernar se ocioso.
+2. A bateria foi carregada até 100%.
+3. O notebook foi utilizado com alimentação pela bateria, sem nenhuma atividade pesada e sem obstruir as saídas de ventilação, permitindo sua descarga até o nível crítico, quando ocorreu a hibernação automática.
+4. O carregador foi reconectado, e a bateria foi recarregada até 100%.
+5. Após a conclusão do carregamento, o comportamento e a indicação de carga da bateria foram verificados.
 
-**Cuidados durante o procedimento:**
-- Os arquivos e trabalhos em andamento devem ser salvos antes de iniciar a descarga.
-- A bateria deve ser previamente inspecionada quanto a danos físicos, deformações ou aquecimento anormal.
-- Deve-se evitar a descarga profunda forçada e tentativas repetidas de ligar o notebook após o desligamento por bateria baixa.
-- O procedimento deve ser realizado em ambiente ventilado, evitando temperaturas elevadas.
-- A calibragem não recupera a capacidade química perdida pelo envelhecimento da bateria; seu objetivo é melhorar a precisão da estimativa de carga.
-
-A calibragem é recomendada quando há indícios de inconsistência na indicação de carga ou quando o fabricante orienta sua realização, não sendo necessária como rotina frequente de manutenção.
-
-
-
-Recomenda-se considerar a calibragem quando:
-Situação	Recomendação
-Percentual de carga inconsistente	Calibragem pode ajudar
-Notebook desliga antes de chegar ao percentual crítico esperado	Calibragem pode ajudar
-Bateria permaneceu muito tempo sem ser utilizada	Pode ser recomendável
-Notebook passou longos períodos conectado à tomada	Pode ser recomendável, se houver imprecisão
-Bateria recém-substituída	Não é necessariamente exigida; verificar recomendação do fabricante
-Bateria apresenta desgaste elevado	Calibragem pode corrigir estimativa, mas não o desgaste
-Bateria estufada, superaquecendo ou danificada	Não calibrar; interromper o uso e providenciar avaliação/substituição
+Após o procedimento ele ligou normalmente e então voltou ao estado onde estava, antes de ligar, pois estava configurado para hibernar. A hibernação salva o estado atual em disco antes de desligar, e este estado é carregado ao inicializar. Então, foi desligado completamente, sem hibernação, e religado. **As configurações foram mantidas**, não houve necessidade de novamente configurar.
 
 #### 4.4 Troca da bateria CMOS
 
-Enquanto aguardando a nova bateria encomendada, foi trocada a pilha CMOS (CR2032), aqui na documentação chamada na maior parte das vezes de "bateria CMOS" para mais facilidade. Feita a aferição da tensão (mesma configuração do multímetro), apresentava 0 V, então foi substituída e realizou-se o teste de salvamento, que não havia necessidade por se um componente que estando ruim causa problema, mas por curiosidade e para confirmação se realizou o teste do salvamento das configurações. O resultado foi que mesmo com a energia da célula circulando pela placa, não salvava.
+Enquanto aguardando a nova bateria encomendada, foi trocada a pilha CMOS (CR2032), aqui na documentação chamada na maior parte das vezes de "bateria CMOS" para mais facilidade. Feita a aferição da tensão (mesma configuração do multímetro), apresentava 0 V, então foi substituída e realizou-se o teste de salvamento, somente com ela e sem a bateria principal, que não havia necessidade por ser um componente que estava ruim mesmo, mas por curiosidade e para confirmação se realizou o teste. O resultado foi que mesmo com a energia da célula circulando pela placa, não salvava o horário da BIOS.
 
-Uma pesquisa foi feita para se ter uma resposta acerca disso, entender o porquê e se possível solucionar. Dois vídeos do canal "Disk Rekuperar - Rodrigo Lacerda" (https://www.youtube.com/watch?v=WaeN5INrzFE e https://www.youtube.com/watch?v=xP1v34YLTew) abordaram algumas possibilidades. Pode ser um diodo, o cristal de 32 kHz, dentre outras causas. Logo, a solução desse defeito secundário exigiria muito provavelmente soldagem na placa. Portanto, **decisão da delimitação de escopo por análise de risco-benefício (triage / contenção segura) foi não intervir nesse problema secundário**.
+Uma pesquisa foi feita para se ter uma resposta acerca disso, entender o porquê e se possível solucionar. Dois vídeos do canal "Disk Rekuperar - Rodrigo Lacerda" (https://www.youtube.com/watch?v=WaeN5INrzFE e https://www.youtube.com/watch?v=xP1v34YLTew) abordaram algumas possibilidades. Pode ser um diodo, o cristal de 32 kHz, dentre outras causas. 
 
 <div align="center">
   <br />
@@ -625,67 +637,91 @@ Uma pesquisa foi feita para se ter uma resposta acerca disso, entender o porquê
   <p>&nbsp;</p>
 </div>
 
-No entanto, pode ser o funcionamento normal 
+Como uma segundo opinião, consultou-se duas IAs, Gemini (do Google) e ChatGPT (da OpenAI). Passando a informação que se tinha do problema e que apenas com uma bateria CMOS nova, sem bateria principal, não realizava salvamento. As respostas foram as seguintes:
 
 <div align="center">
   <br />
   <img
     src="images/19-3result-gemini.png"
-    alt="Texto"
+    alt="Retorno da IA Gemini explicando que a bateria CMOS depende da bateria principal para seu funcionamento."
     width="500"
   />
   <br />
-  <sub><i>Imagem 19 — Texto.</i></sub>
+  <sub><i>Imagem 19 — (Gemini) Possibilidade de ser o comportamento normal, o circuito dependendo da bateria para estabilidade do mesmo.</i></sub>
   <br /><br /><br />
   <img
     src="images/20-4result-gemini.png"
-    alt="Texto"
+    alt="Retorno da IA Gemini explicando que pode ser por problema em um componente chamada 'diodo duplo'"
     width="500"
   />
   <br />
-  <sub><i>Imagem 20 — texto</i></sub>
+  <sub><i>Imagem 20 — (Gemini) Possibilidade de ser o diodo duplo com defeito.</i></sub>
   <br /><br /><br />
   <img
     src="images/21-1result-chatgpt.png"
-    alt="Texto"
+    alt="Retorno da IA ChatGPT explicando que a bateria CMOS depende da bateria principal para seu funcionamento."
     width="500"
   />
   <br />
-  <sub><i>Imagem 21 — texto</i></sub>
+  <sub><i>Imagem 21 — (ChatGPT) Possibilidade de ser o comportamento normal, o circuito dependendo da bateria para estabilidade do mesmo.</i></sub>
   <br /><br /><br />
   <img
     src="images/22-2result-chatgpt.png"
-    alt="Texto"
+    alt="Retorno da IA ChatGPT ressaltando que a bateria principal está encvolvida no circuito que preserva as configurações."
     width="500"
   />
   <br />
-  <sub><i>Imagem 22 — texto</i></sub>
+  <sub><i>Imagem 22 — (ChatGPT) Ressalva de que a bateria principal está envolvida.</i></sub>
   <p>&nbsp;</p>
 </div>
 
+Ambas as IAs introduziram que a bateria principal afeta o funcionamento do circuito mesmo com uma pilha CMOS nova. Porque o funcionamento normal depende do componente. Logo, o teste pode indicar o comportamento normal do projeto em uma circunstância, e não um problema.
+
+No entanto, tem de ser considerado o seguinte: o teste foi realizado apenas sem a bateria principal. Não se realizou o teste com a bateria ruim conectada, ou seja, não se sabe se faz diferença uma bateria ruim estar ou não no circuito para o funcionamento normal dele no mantimento das configurações da BIOS com um pilha CR2032 saudável. 
+
+Concluindo esta etapa neste ponto, optou-se por não aprofundar este possível problema secundário neste reparo, mas a pilha foi trocada. Seguir adiante com testes e resolução demandaria investigação técnica avançada **fora do escopo atual**, além de possível intervenção na placa (hipótese de problema no hardware, que exigiria **soldagem**). E o equipamento já operava normalmente após a resolução da falha principal (depois de chegar a bateria principal e certificar) e há a chance de ser algo normal. Portanto, para preservar a integridade do hardware e evitar intervenções indevidas, a **decisão da delimitação de escopo por análise de risco-benefício (triage / contenção segura) foi não intervir nesse possível problema secundário**.
+
+
 > [!IMPORTANT]
 > **Decisão Técnica — Não intervenção em defeito secundário:**  
-> O defeito observado não afeta a estabilidade, a segurança nem o uso principal do dispositivo. Como sua correção demandaria provavelmente retrabalho invasivo com soldagem — fora do escopo seguro para este atendimento — priorizou-se a preservação da integridade da placa após a resolução da falha principal pela troca da bateria principal.
+> O possível defeito observado não afeta a estabilidade, a segurança nem o uso principal do dispositivo. Como poderia ser algo normal e se fosse de fato defeito sua correção demandaria provavelmente retrabalho invasivo com soldagem — fora do escopo seguro para este atendimento — priorizou-se a preservação da integridade da placa após a resolução da falha principal pela troca da bateria principal.
 
 <a id="observar-resultados-verificar"></a>
 
 ## 6. Observar Resultados & Verificar
 
-<a id="problema-resolvido"></a>
+Passada toda a aplicação das alterações planejadas, é o momento de conferir a **estabilidade** da resolução. Deve ser garantido, por meio de teste minucioso, se o problema foi solucionado. E também se outro problema não foi introduzido.
 
-## 7. O problema foi resolvido?
+Três coisas foram observadas: o problema principal, o uso normal do notebook com o novo componente e o possível surgimento de outro problema advindo da desmontagem. Pelo menos duas vezes o dispositivo foi desligado e inicializado e simulado seu uso normal, e testado principalmente o som, já que exigiu a desconexão dele. Já foi constado uma vez que o dispositivo preservou as configurações, no passo anterior, mas por garantia foi testado novamente e em todas inicializações e já logo carregava o sistema operacional. Junto foi constado que a bateria estava funcionando corretamente e não apresentava desligamento inesperado. E também nenhuma anomalia foi identificada no som ou com outro componente.
 
 <div align="center">
   <br />
   <img
     src="images/23-porcentagem-normal.png"
-    alt="Texto"
+    alt="Tela do notebook com a porcentagem da bateria indicando 95%."
     width="500"
   />
   <br />
-  <sub><i>Imagem 23 — Texto.</i></sub>
+  <sub><i>Imagem 23 — Notebook depois de confirmada a estabilidade da solução.</i></sub>
   <p>&nbsp;</p>
 </div>
+
+> [!NOTE] 
+> Constado que foi solucionado e não havendo mais nenhuma necessidade de abertura, todos os parafusos podem ser parafusados.
+> É importante ter mantido eles organizados para evitar perda e confusão.
+
+<!-- TODO: continuar aqui - averiguando o subtópico de resultado de cada passo e terminhando documentação -->
+
+### Resultado e verificação:
+
+Notebook inicializando normalmente sem nenhuma intervenção e sem nenhum outro problema.
+
+<a id="problema-resolvido"></a>
+
+## 7. O problema foi resolvido?
+
+Esta é a parte onde se decide iterar ou não no processo. Como o notebook estava estável e sem apresentar nenhuma anomalia, não se iterou. Caso ainda persistisse o problema, teria de voltar desde o passo 1, onde se define o problema. Porque poderia não ter percebido algo ou então alguma causa menos provável que provoca o problema foi descartada.
+
 
 > [!NOTE]
 >***Passo 8 é a própria documentação**
@@ -722,7 +758,7 @@ No entanto, pode ser o funcionamento normal
 
 - Referência para desmontagem do notebook: https://www.youtube.com/watch?v=iur6mcvka_4 
 
-- Processo de calibragem da nova bateria, pela BringIT: https://suporte.bringit.com.br/hc/pt-br/articles/200970947-Como-calibrar-a-bateria-do-meu-notebook 
+- Processo de calibragem da nova bateria, pela bringIT: https://suporte.bringit.com.br/hc/pt-br/articles/200970947-Como-calibrar-a-bateria-do-meu-notebook 
 
 - Artigo sobre conserto de baterias de notebook e sobre medição delas: https://www.batteryuniversity.com/article/bu-911-how-to-repair-a-laptop-battery 
 

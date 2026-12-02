@@ -15,24 +15,20 @@
 > * Procedimento resumido + dicas de uso/manutenção.
 
 ---
-
 > [!IMPORTANT]
-> Essa documentação, foi incluída a este incidente, **em específico**, para mostrar o processo de resolução recomendado no curso da Cisco Networking Academy: "IT Costumer Support Basics", que foi aplicado neste incidente e está resumido no vídeo.
+> Essa documentação foi incluída neste incidente **em específico** para mostrar o processo de resolução recomendado no curso da Cisco Networking Academy, *"IT Customer Support Basics"*, aplicado neste caso e resumido no vídeo.
 
-Visualmente, o processo de resolução pode ser compreendido por meio do diagrama abaixo. O conceito mais importante do processo que fica visível com essa visualização é o passo 7, onde ocorre a **iteração** do processo enquanto este não é resolvido. Assim, justamente por isso, o processo de resolução é compreendido como um **ciclo**. 
+Visualmente, o processo de resolução pode ser compreendido no diagrama abaixo. O ponto central evidenciado por essa visualização é o passo 7, onde ocorre a **iteração** enquanto o problema não é resolvido — caracterizando o processo como um **ciclo**. Ou então, no passo 7, se decide o escalonamento do problema, que não está sendo considerado nesse diagrama.
 
 ```mermaid
 flowchart TD
     P1["1. Definição do problema<br><i>(Identificar sintomas)</i>"] --> P2["2. Informações detalhadas<br><i>(Logs, testes, histórico)</i>"]
     P2 --> P3["3. Identificação da provável causa<br><i>(Formular hipóteses)</i>"]
-    P3 --> P4["4. Plano para a resolução<br><i>(Como executar)<i>"]
+    P3 --> P4["4. Plano para a resolução<br><i>(Como executar)</i>"]
     P4 --> P5["5. Implementar o plano<br><i>(Executar testes/trocas)</i>"]
     P5 --> P6["6. Observar Resultados & Verificar<br><i>(Testar funcionamento)</i>"]
-    
-    P7{"7. O problema foi resolvido?"}
-    
-    P6 --> P7@{:top}
-    P7@{:right} -- "Não (Iterar)" --> P1@{:left}
+    P6 --> P7{"7. O problema foi resolvido?"}
+    P7 -- "Não (Iterar)" --> P1
     P7 -- "Sim" --> P8["8. Documentar os Resultados<br><i>(Base de Conhecimento / Ticket)</i>"]
 ```
 
@@ -134,9 +130,9 @@ Portanto, eram dois problemas, um de inicialização e outro de bateria, que pod
 
 Nesta etapa, mais informações são buscadas com base no problema definido. Ou seja, enquanto na etapa anterior era buscado O QUE ERA, agora se busca: "Desde quando isso ocorre", "algo que foi alterado antes do funcionamento normal", etc. Com estas informações o que se tinha do problema deixa apenas de ser uma definição dele para uma descrição mais completa dele, de seu "entorno" e de seu histórico. Essas informações a mais, unidas, ajudam a obter **pistas** sobre a provável causa.
 
-Foi apurado se algo foi feito no dispositivo antes de começarem esses erros na inicialização, porque isso pode ser decorrente de alguma má configuração que o usuário fez ou por outros erros. E descobriu-se que começou a aproximadamente três anos em paralelo com desligamentos inesperados, pela porcentagem mostrada da bateria estar errada. Ademais, nos últimos tempos apareceram mais vezes o erro e, posteriormente a uma calibragem da bateria para correção da porcentagem, ela já não carregava mais e o dispositivo não ligava sem estar na tomada.
+Foi apurado se algo havia sido alterado no dispositivo antes do surgimento das falhas na inicialização, já que configurações incorretas ou outros eventos podem provocar o sintoma. O histórico indicou que os erros começaram há cerca de três anos, em paralelo a desligamentos inesperados causados por leitura incorreta da porcentagem da bateria. Mais recentemente, as falhas se tornaram mais frequentes e, após uma calibração feita para corrigir a indicação de carga, a bateria parou de carregar e o notebook passou a funcionar apenas conectado à tomada.
 
-Um teste rápido realizado para coletar mais informações desse problema, pela informação anterior indicar que apareceu junto com a degradação da bateria, foi o de realizar a configuração da BIOS e então verificar se eram mantidas deixando conectado na tomado depois de desligar. O resultado foi que de fato as configurações foram preservadas, mas deixando desconectado, por um tempo, já são perdidas. Isso garantiu duas coisas: a energia flui do plugue que vem da fonte até o circuito responsável por manter as alterações na BIOS, assim como até o componente que preserva elas, e que a bateria desempenhava antes um papel no salvamento das alterações.
+Um teste rápido foi realizado para validar a relação com a degradação da bateria: alterar uma configuração na BIOS, desligar o notebook mantendo-o na tomada e verificar se o ajuste permanecia salvo. As configurações foram mantidas com o carregador conectado, mas se perderam após algum tempo fora da tomada. Isso indicou que a energia da fonte chega ao circuito de alimentação e à memória de configuração, e que a bateria auxiliava na retenção quando o equipamento ficava desconectado.
 
 <div align="center">
   <br />
@@ -154,10 +150,10 @@ Então, principalmente pela inicialização apresentar mais vezes o erro em sequ
 
 ### Detalhes:
 
-- Porcentagem da bateria estava indicando errada.
-- Após calibração da bateria e ela não reteve mais carga, notebook ficou dependente de estar na tomada.
-- Problema da inicialização predominou depois da calibragem da bateria.
-- Se conectado à energia, despois de desligado, permanecem as configurações na próxima inicialização.
+- Porcentagem da bateria indicando valor incorreto.
+- Após calibração sem retenção de carga, o notebook passou a depender da tomada.
+- Falhas de inicialização se intensificaram após a tentativa de calibração.
+- Quando conectado à energia após desligado, as configurações são mantidas na inicialização seguinte.
 
 <a id="identificacao-da-provavel-causa"></a>
 
@@ -173,11 +169,11 @@ Neste problema, foi tentado obter ajuda dos artigos do suporte oficial da Acer, 
   <br />
   <img
     src="images/05-suporte-acer.png"
-    alt="Site de suporte da aacer aplicada a pesquisa com a palavra-chave 'nenhum dispositivo inicializáel'"
+    alt="Site de suporte da Acer aplicada a pesquisa com a palavra-chave 'nenhum dispositivo inicializáel'"
     width="500"
   />
   <br />
-  <sub><i>Imagem 5 — Suporte da acer (https://www.acer.com/br-pt/search/search-support?search=nenhum%20dispositivo%20inicializ%C3%A1vel) após aplicar a pesquisa por palavra-chave.</i></sub>
+  <sub><i>Imagem 5 — <a href="https://www.acer.com/br-pt/search/search-support?search=nenhum%20dispositivo%20inicializ%C3%A1vel">Suporte oficial da Acer</a> após busca por palavra-chave.</i></sub>
   <p>&nbsp;</p>
 </div>
 
@@ -191,11 +187,11 @@ Partiu-se para uma busca geral pelo navegador por `"E5-573G-74Q5" "no bootable d
     width="500"
   />
   <br />
-  <sub><i>Imagem 6 — Intruções para pesquisa avançada com operadores fornecida do mecanismo de pesquisa Google (https://support.google.com/websearch/answer/2466433).</i></sub>
+  <sub><i>Imagem 6 — <a href="https://support.google.com/websearch/answer/2466433">Instruções de pesquisa avançada com operadores do Google</a>.</i></sub>
   <p>&nbsp;</p>
 </div>
 
-Por fim, para confirmar de forma mais rápida se de fato a bateria poderia estar relacionada e seguir em frente com o processo, como última alternativa às pesquisas malsucedidas, foi feito um prompt simples para a inteligência artificial Gemini, do Google, com a visão geral do problema. Porque com os dados que se tinha até então e por ter maior certeza de serem as baterias, a resposta da IA poderia ser mais um indicativo, caso confirmasse, ou traria outra observação que não foi percebida até então. isso considerando um retorno com menos erro possível, mas caso fosse algo muito discrepante seria rapidamente percebido pelo que foi estudado do problema. Em outras palavras, independente do retorno que o modelo fornecesse, seria uma tentativa a mais de pesquisa. O prompt utilizado e as partes principais de seu retorno estão apresentados nas imagens abaixo.
+Por fim, como alternativa rápida após as buscas anteriores, foi enviado um prompt direto ao Gemini com o resumo do caso. O objetivo era obter mais um indicativo sobre o papel da bateria ou identificar algum ponto ainda não observado, mantendo senso crítico para validar qualquer sugestão frente ao comportamento já levantado. O prompt e os principais trechos da resposta aparecem nas imagens a seguir.
 
 <div align="center">
   <img
@@ -250,27 +246,23 @@ Do 1 ao 3 são feitas ações para garantir que é a bateria. Ao completar o pas
 
 ### Plano caso seja a bateria principal e a bateria CMOS
 
-1. Realizar reset da bateria e testar se carrega.
-2. Checar saúde da bateria pelo diagnóstico de gerenciamento de energia do Windows, estando atento a capacidade informada e aos avisos. 
+1. Realizar reset da bateria e testar se volta a carregar (critério de aprovação: LED de carga ativo e incremento de percentual no SO).
+2. Checar saúde da bateria pelo diagnóstico de gerenciamento de energia do Windows (`powercfg`), avaliando comunicação com o controlador e desgaste (critério de arovação: comunicação normal e capacidade retida acima de 50% da original).
 3. Checar carregador:
-    - 3.1. Inspecionar visualmente.
-    - 3.2. Aferir tensão.
-4. Se o carregador estiver ruim:
-    - 4.1. Tentar carregar com outro.
-5. Caso tudo continue indicando as baterias:
-    - 5.1. Retirar a bateria principal.
-    - 5.2. Verificar suas especificações.
-    - 5.3. Substituir por uma nova e compatível e realizar teste de operação e salvamento de configurações da BIOS.
-    - 5.4. Checar voltagem da bateria CMOS
-    - 5.5. Se tensão abaixo do nominal: 
-        - 5.5.1. Substituir a célula CMOS e verificar o salvamento de configurações.
-    - 5.6. Se a bateria CMOS apresentar voltagem normal:
-        - 5.6.1. Testar se configurações são preservadas com outra nova.
-6. Caso não esteja indicando as baterias, mas o carregador ou outro componente:
-    - 6.1. Voltar para o processo de identificação de causa provável.
-    - 6.2. Caso não tenha uma causa listada que esteja próxima dos indicativos:
-        - 6.2.1. Registrar novos sintomas/medições, pesquisar códigos ou comportamentos observados e abrir uma nova hipótese de falha.
-    - 6.3. Seguir com outro plano a partir de uma causa provável listada.
+    - 3.1. Inspecionar visualmente (cabo, conector P4 e carcaça).
+    - 3.2. Aferir tensão de saída com multímetro (critério de aprovação: dentro de ±5% dos 19 V nominais, ou seja, entre 18,05 V e 19,95 V).
+4. Se o carregador estiver fora da especificação:
+    - 4.1. Testar o carregamento com outra fonte compatível.
+5. Caso os testes confirmem falha nas baterias:
+    - 5.1. Desmontar o equipamento seguindo protocolo ESD e desconectar a bateria principal.
+    - 5.2. Verificar especificações da bateria original (modelo, tensão e conector).
+    - 5.3. Medir tensão da pilha CMOS (critério de aprovação: próxima à tensão nominal de 3 V) e substituí-la caso esteja descarregada.
+    - 5.4. Instalar a nova bateria principal compatível, reconfigurar o modo de boot (`Legacy`) na BIOS e testar operação e retenção das configurações após desligamento completo sem tomada.
+    - 5.5. Caso as configurações da BIOS ainda não sejam preservadas mesmo com ambas as baterias novas:
+        - 5.5.1. Avaliar se a falha compromete o uso principal após a instalação da bateria principal ou se exige intervenção invasiva na placa-mãe (circuito RTC/diodo) para decidir entre contenção segura ou escalonamento.
+6. Caso os testes iniciais descartem as baterias e apontem outro componente:
+    - 6.1. Retornar à etapa de identificação de causa provável (Passo 3).
+    - 6.2. Registrar novos sintomas/medições e abrir uma nova hipótese de falha.
 
 <a id="implementar-plano"></a>
 
@@ -280,16 +272,16 @@ Este é o passo onde ocorrem as intervenções apresentados no plano. Cada etapa
 
 ### **🔍 Matriz de Testes**
 
-Uma matriz de testes fornece de forma mais rápida e resumida os resultados dos testes. Isso é importante para saber se segue ou não com passos do plano que dependem dos resultados, como no 5, do plano. Ou seja, ela ajuda a tomar uma decisão racional conforme a especificidade de cada resultado possível. A cada resultado que for tendo, ela vai sendo construída e preenchida concomitantemente conforme os testes. Abaixo se tem a matriz utilizada neste incidente, com os resultados já previamente contidos nela, mais abaixo os testes que ela guarda as informações.
+Uma matriz de testes fornece de forma mais rápida e resumida os resultados dos testes. Isso é importante para saber se segue ou não com passos do plano que dependem dos resultados, como no 5, do plano. Ou seja, ela ajuda a decidir racionalmente conforme a especificidade de cada resultado possível. A cada resultado que for tendo, ela vai sendo construída e preenchida concomitantemente conforme os testes. Abaixo se tem a matriz utilizada neste incidente, com os resultados já previamente contidos nela, mais abaixo os testes que ela guarda as informações.
 
 | Componente Analisado | Hipótese do Problema | Teste/Procedimento Executado | Resultado do Teste | Status |
 | :--- | :--- | :--- | :--- | :---: |
-| **Bateria Principal** | Travamento ou falha temporária no controle de carga. | Reset de energia da bateria via reset hole. | Não carrega. | ❌ Falha |
-| **Bateria Principal (via SO)** | Degradação química, perda de capacidade ou falha reportada. | Consultar diagnóstico/relatório de energia do Windows observando capacidade informada e avisos. |  Capacidade energética em 35%. | ❌ Falha |
-| **Carregador** | Mau contato, avaria no isolamento ou rompimento dos fios, tensão fora do normal. | Inspeção visual, aferição da tensão com multímetro. | Visualmente íntegro e tensão normal. | ✅ OK |
-| **Nova Bateria Principal** | Bateria antiga no fim da vida útil. | Retirar bateria principal, conferir especificações e substituir por unidade compatível. Verificar se operação com o notebook e salvamento de configurações da BIOS está normal. | Operação normal e salva configurações da BIOS. | ✅ OK |
-| **Bateria CMOS** | Tensão baixa comprometendo o relógio/BIOS. | Medir tensão da bateria CMOS e substituir por célula nova se abaixo do valor nominal. | Tensão em 0 V. | ❌ Falha |
-| **Nova Bateria CMOS** | Perda de retenção com tensão baixa. | Testar com outra célula CMOS nova. | Configurações da BIOS não preservadas. | ❌ Falha |
+| **Bateria Principal** | Travamento ou falha temporária no circuito de controle de carga. | Reset de energia da bateria via *reset hole* e teste de carga na tomada. | Não carrega (permanece em 0%). | ❌ Falha |
+| **Bateria Principal (via SO)** | Degradação química severa ou perda de comunicação com o BMS. | Consultar relatórios `batteryreport` e `energy` do Windows. | Sem registros recentes no `batteryreport` e capacidade retida em apenas 35% no `energy`. | ❌ Falha |
+| **Carregador** | Mau contato, rompimento interno ou tensão fora da tolerância (±5%). | Inspeção visual e aferição da tensão DC com multímetro. | Visualmente íntegro; tensão aferida de 19,49 V (dentro da faixa de 18,05 V a 19,95 V). | ✅ OK |
+| **Pilha CMOS (Original)** | Célula descarregada comprometendo a retenção da BIOS. | Medir tensão da pilha CR2032 com multímetro. | Tensão em 0 V (totalmente descarregada). | ❌ Falha |
+| **Nova Pilha CMOS (Isolada)** | Falha no circuito RTC/diodo de retenção ou dependência da bateria principal no projeto da placa. | Substituir por célula CR2032 nova (~3 V) e testar retenção da BIOS **sem** a bateria principal conectada. | Configurações da BIOS não preservadas sem a bateria principal. | ⚠️ Atenção (Exige diagnóstico técnico profundo) |
+| **Nova Bateria Principal** | Bateria original no fim da vida útil impedindo operação autônoma e estabilidade do circuito. | Instalar unidade compatível, configurar boot `Legacy` na BIOS e testar desligamento completo fora da tomada. | Operação normal sem tomada e configurações da BIOS preservadas. | ✅ OK |
 
 > [!IMPORTANT]
 > Uma rápida análise na matriz já confirma que era a bateria principal mesmo e destaca para averiguar o porquê de a CMOS, mesmo nova, não manter as configurações. 
@@ -352,17 +344,17 @@ Tecla Windows > digitar "prompt de comando" > botão direito > "Executar como ad
 > [!NOTE]
 > `C:\Windows\System32` é o caminho onde se armazenam os arquivos gerados se for executado como administrador.
 
-A imagem abaixo mostra o maior indicativo de que a bateria estava no fim da vida útil. A capacidade energética em mWh (miliwatt-hora) informada da última carga total apontava em cerca de 35% (12994 mWh) do total (37 mWh). Um desgaste de 24006 mWh (60%).
+A imagem abaixo mostra o maior indicativo de que a bateria estava no fim da vida útil. A capacidade energética em mWh (miliwatt-hora) informada da última carga total apontava em cerca de 35% (12994 mWh) do total (37 mWh). Um desgaste de 24006 mWh (aproximadamente 65%).
 
 <div align="center">
-  <bxr />
+  <br />
   <img
     src="images/12-result-software-gerenc-bat.png"
-    alt="Destaque do diagnóstico do comando 'powercfg /energy' em que mostra 12994 mWh de capacidade energética retida na útima carga total."
+    alt="Destaque do diagnóstico do comando 'powercfg /energy' mostrando 12994 mWh de capacidade energética retida na última carga total."
     width="500"
   />
   <br />
-  <sub><i>Imagem 12 — Evidência de problema na retenção de carga da bateria apresentada no arquivo gerado pelo "energy".</i></sub>
+  <sub><i>Imagem 12 — Evidência de perda de capacidade da bateria no relatório gerado pelo <code>powercfg /energy</code>.</i></sub>
   <p>&nbsp;</p>
 </div>
 
@@ -510,7 +502,7 @@ Após retirar os parafusos visíveis deu-se o início do processo de alavancagem
   <p>&nbsp;</p>
 </div>
 
-Ainda com todos os parafusos retiradas, a tampa inferior estava esbarrando nas entradas USB e demais. Isso ocorreu porque foi tentado retirar levantando uniformemente, mas há um jeito correto de tirar que foi descoberto. Como de um lado ele tinha apenas uma USB e a entrada do plugue de energia, tentou-se encaixar completamente todo o lado oposto para levantar esse. Passou-se pela porta USB e pela entrada de energia e logo já se pôde levantar este lado e o outro, onde se tinha mais portas. Mas, como sempre, tendo o cuidado, e depois de ter consultado uma referência para a desmontagem diante das experiências anteriores, já se tinha noção de que logo que fosse levantada a carcaça teria de desconectar com **cuidado o conector do alto-falante**. Os dois alto-falantes ficam presos na tampa inferior e por um fio fino é conectado na placa. Por isso é sempre recomendado manusear com cuidado e calma, um movimento brusco poderia romper o fio e criaria outro problema.
+Ainda com todos os parafusos retirados, a tampa inferior esbarrava nas portas USB e demais conectores ao tentar removê-la uniformemente. A solução foi encaixar/apoiar o lado oposto, passar pelas portas da lateral correspondente e soltar os encaixes com calma. Ou seja, levantar apenas o lado com menos portas de entrada. Ao levantar a carcaça, é fundamental desconectar com **cuidado o conector dos alto-falantes**, que ficam fixados na tampa inferior e ligados à placa por fios finos, evitando rompimento.
 
 #### 4.2 Troca da bateria principal
 
@@ -525,7 +517,9 @@ Os em destaque acima são os que tem maior importância na escolha da nova ou qu
 
 > [!NOTE]
 >
-> O regra mais segura é adquirir uma nova o mais próximo possível da original. Mas não significa que "todos os números" devem ser exatamente iguais. Abaixo está uma tabela para se ter noção sobre algumas especificações.
+> [!NOTE]
+>
+> A regra mais segura é adquirir uma bateria o mais próxima possível da original, o que não exige que todos os valores numéricos sejam idênticos. A tabela abaixo resume as principais especificações:
 >
 > | Característica | Recomendação |
 > | :--- | :--- |
@@ -574,7 +568,7 @@ Posicionada a nova bateria seguindo como a original estava, com uma leve torcida
 Fechada a tampa traseira, conectando os alto-falantes e voltando encaixando primeiramente um lado, que nem na abertura, deixou-se carregando por menos de uma hora e logo a luz indicadora de carga passou de laranja a azul, indicando carregado. Ligando o notebook, fora configurada a BIOS e então ele encontrou o SO. A porcentagem indicava mais de 90% e ele funcionava desconectado — bons indícios de não rejeição do novo componente. Mas nas próximas inicializações, uma vez já configurado, se estiver funcionando corretamente, não será necessário intervir mais.
 
 > [!TIP]
-> Economiza-se tempo se apenas os parafuso essenciais forem reposicionados, geralmente os das quinas da estrutura. Se não der certo, será fácil desmontar de novo.
+> Economiza-se tempo reposicionando apenas os parafusos essenciais (geralmente os das extremidades da carcaça) durante os testes iniciais; se for necessário reabrir, o acesso será mais rápido.
 
 Seguindo a recomendação do fabricante (acompanhada na embalagem do produto) se realizou o processo de calibragem da bateria. Isso é um procedimento destinado a corrigir possíveis imprecisões na estimativa do nível de carga apresentada pelo sistema. O processo consiste em realizar uma carga completa, seguida de uma descarga controlada até o limite crítico de operação do notebook e, posteriormente, uma nova carga completa. Esse procedimento permite que o sistema de gerenciamento da bateria ajuste suas referências de carga e descarga, melhorando potencialmente a precisão da indicação de carga restante.
 
@@ -591,9 +585,9 @@ Seguindo a recomendação do fabricante (acompanhada na embalagem do produto) se
 > | Bateria apresenta desgaste elevado |	Calibragem pode corrigir estimativa, mas não o desgaste |
 > | Bateria estufada, superaquecendo ou danificada | Não calibrar; interromper o uso e providenciar avaliação/substituição |
 >
-> Neste caso foi pela recomendação do fabricante, provavelmente por ficar um tempo armazenado no estoque. 
-> * A calibragem não recupera a capacidade química perdida pelo envelhecimento da bateria; seu objetivo é melhorar a precisão da estimativa de carga.
-> * Não é recomendada quando há indícios de inconsistência na indicação de carga ou quando o fabricante orienta sua realização, não sendo necessária como rotina frequente de manutenção.
+> Neste caso, o procedimento seguiu a orientação do fabricante, possivelmente devido ao tempo de armazenamento em estoque.
+> * A calibração não recupera a capacidade química perdida pelo envelhecimento da bateria; seu objetivo é melhorar a precisão da estimativa de carga.
+> * Não deve ser executada como rotina frequente, nem em baterias com sinais de falha física ou quando o fabricante não recomenda.
 
 > [!WARNING]
 > Cada tipo de química de bateria tem suas especificidades, podendo este procedimento ser até dispensável ou perigoso. Logo, tem de ser verificada a química e o que o fabricante recomenda fazer.
@@ -617,11 +611,14 @@ Seguindo a recomendação do fabricante (acompanhada na embalagem do produto) se
 4. O carregador foi reconectado, e a bateria foi recarregada até 100%.
 5. Após a conclusão do carregamento, o comportamento e a indicação de carga da bateria foram verificados.
 
-Após o procedimento ele ligou normalmente e então voltou ao estado onde estava, antes de ligar, pois estava configurado para hibernar. A hibernação salva o estado atual em disco antes de desligar, e este estado é carregado ao inicializar. Então, foi desligado completamente, sem hibernação, e religado. **As configurações foram mantidas**, não houve necessidade de novamente configurar.
+Após o procedimento, o notebook ligou e retomou a sessão hibernada. Como a hibernação salva o estado da memória em disco, o teste decisivo foi desligar completamente o sistema (sem hibernar) e ligar novamente. **As configurações foram mantidas**, sem necessidade de reajustá-las.
 
 #### 4.4 Troca da bateria CMOS
 
-Enquanto aguardando a nova bateria encomendada, foi trocada a pilha CMOS (CR2032), aqui na documentação chamada na maior parte das vezes de "bateria CMOS" para mais facilidade. Feita a aferição da tensão (mesma configuração do multímetro), apresentava 0 V, então foi substituída e realizou-se o teste de salvamento, somente com ela e sem a bateria principal, que não havia necessidade por ser um componente que estava ruim mesmo, mas por curiosidade e para confirmação se realizou o teste. O resultado foi que mesmo com a energia da célula circulando pela placa, não salvava o horário da BIOS.
+> [!NOTE]
+> **Desvio controlado na ordem de execução:** Embora o plano previsse a validação conjunta após a chegada da bateria principal, a pilha CMOS (CR2032) foi medida e substituída antecipadamente durante o período de espera pela entrega da bateria principal, aproveitando que o notebook já estava desmontado.
+
+Feita a aferição da tensão da pilha CR2032 original (mesma configuração do multímetro em tensão contínua), constatou-se 0 V. Ela foi substituída por uma célula nova e realizou-se um teste parcial de salvamento da BIOS apenas com a nova pilha CMOS instalada (sem a bateria principal conectada). O resultado foi que, mesmo com a nova célula, o horário e as configurações da BIOS não eram mantidos após remover a fonte.
 
 Uma pesquisa foi feita para se ter uma resposta acerca disso, entender o porquê e se possível solucionar. Dois vídeos do canal "Disk Rekuperar - Rodrigo Lacerda" (https://www.youtube.com/watch?v=WaeN5INrzFE e https://www.youtube.com/watch?v=xP1v34YLTew) abordaram algumas possibilidades. Pode ser um diodo, o cristal de 32 kHz, dentre outras causas. 
 
@@ -675,11 +672,11 @@ Como uma segundo opinião, consultou-se duas IAs, Gemini (do Google) e ChatGPT (
   <p>&nbsp;</p>
 </div>
 
-Ambas as IAs introduziram que a bateria principal afeta o funcionamento do circuito mesmo com uma pilha CMOS nova. Porque o funcionamento normal depende do componente. Logo, o teste pode indicar o comportamento normal do projeto em uma circunstância, e não um problema.
+Ambas as IAs apontaram que a bateria principal pode influenciar o comportamento do circuito mesmo com uma pilha CMOS nova, dependendo do projeto da placa. Portanto, o resultado observado pode refletir o funcionamento esperado naquela condição específica, e não necessariamente um defeito isolado.
 
-No entanto, tem de ser considerado o seguinte: o teste foi realizado apenas sem a bateria principal. Não se realizou o teste com a bateria ruim conectada, ou seja, não se sabe se faz diferença uma bateria ruim estar ou não no circuito para o funcionamento normal dele no mantimento das configurações da BIOS com um pilha CR2032 saudável. 
+Ainda assim, há uma ressalva importante: o teste ocorreu apenas sem a bateria principal conectada, sem comparar com a bateria antiga conectada. Assim, não é possível afirmar se a presença de uma bateria degradada alteraria o comportamento da retenção com uma pilha CR2032 nova.
 
-Concluindo esta etapa neste ponto, optou-se por não aprofundar este possível problema secundário neste reparo, mas a pilha foi trocada. Seguir adiante com testes e resolução demandaria investigação técnica avançada **fora do escopo atual**, além de possível intervenção na placa (hipótese de problema no hardware, que exigiria **soldagem**). E o equipamento já operava normalmente após a resolução da falha principal (depois de chegar a bateria principal e certificar) e há a chance de ser algo normal. Portanto, para preservar a integridade do hardware e evitar intervenções indevidas, a **decisão da delimitação de escopo por análise de risco-benefício (triage / contenção segura) foi não intervir nesse possível problema secundário**.
+Ao final dessa etapa, optou-se por não aprofundar essa investigação secundária neste reparo, embora a pilha CR2032 tenha sido substituída. Avançar nesse ponto exigiria diagnóstico avançado **fora do escopo atual** e possível intervenção na placa-mãe (como **soldagem**). Como o equipamento voltou a operar normalmente após a troca da bateria principal e o sintoma residual não comprometia o uso principal, além da possibilidade de nem ser um problema, a **decisão por análise de risco-benefício (triage / contenção segura) foi não intervir nesse ponto secundário**.
 
 
 > [!IMPORTANT]
@@ -710,11 +707,10 @@ Também foi verificado o funcionamento da bateria, sem evidências de desligamen
   <p>&nbsp;</p>
 </div>
 
-> [!NOTE] 
-> Constado que foi solucionado e não havendo mais nenhuma necessidade de abertura, todos os parafusos podem ser parafusados.
-> É importante ter mantido eles organizados para evitar perda e confusão.
+> [!NOTE]
+> Constatado que o problema foi resolvido e não havendo mais necessidade de abrir o equipamento, todos os parafusos restantes podem ser recolocados. Manter a organização durante a desmontagem evita perdas e trocas.
 
-### Resultado pós mudanças:
+### Resultado pós-mudanças:
 
 Notebook inicializando normalmente sem nenhuma intervenção e sem nenhum outro problema.
 
@@ -730,13 +726,14 @@ Problema não persistiu, podendo ser documentado.
 
 
 > [!NOTE]
-> ***O passo 8 é a própria documentação.** 
+> **O passo 8 é a própria documentação.**
+>
 > Essencialmente, ela deve conter:
 > * O problema original.
 > * Os passos realizados para a resolução.
-> * O resultado final.
+> * O resultado.
 >
-> A documentação, em formato de base de conhecimento técnica, neste repositório está em: 
+> A documentação em formato de base de conhecimento técnica neste repositório está em:
 > <a href="knowledge-base.md"><strong>➡️ Base de Conhecimento Técnica</strong></a>
 
 > [!NOTE]

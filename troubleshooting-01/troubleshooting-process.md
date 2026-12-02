@@ -195,7 +195,7 @@ Partiu-se para uma busca geral pelo navegador por `"E5-573G-74Q5" "no bootable d
   <p>&nbsp;</p>
 </div>
 
-Por fim, para fim de confirmar de forma mais rápida se de fato a bateria poderia estar relacionada e seguir em frente com o processo, como última alternativa às pesquisas malsucedidas, foi feito um prompt simples para a inteligência artificial Gemini, do Google, com a visão geral do problema. Porque com os dados que se tinha até então e por ter maior certeza de serem as baterias, a resposta da IA poderia ser mais um indicativo, caso confirmasse, ou traria outra observação que não foi percebida até então. isso considerando um retorno com menos erro possível, mas caso fosse algo muito discrepante seria rapidamente percebido pelo que foi estudado do problema. Em outras palavras, independente do retorno que o modelo fornecesse, seria uma tentativa a mais de pesquisa. O prompt utilizado e as partes principais de seu retorno estão apresentados nas imagens abaixo.
+Por fim, para confirmar de forma mais rápida se de fato a bateria poderia estar relacionada e seguir em frente com o processo, como última alternativa às pesquisas malsucedidas, foi feito um prompt simples para a inteligência artificial Gemini, do Google, com a visão geral do problema. Porque com os dados que se tinha até então e por ter maior certeza de serem as baterias, a resposta da IA poderia ser mais um indicativo, caso confirmasse, ou traria outra observação que não foi percebida até então. isso considerando um retorno com menos erro possível, mas caso fosse algo muito discrepante seria rapidamente percebido pelo que foi estudado do problema. Em outras palavras, independente do retorno que o modelo fornecesse, seria uma tentativa a mais de pesquisa. O prompt utilizado e as partes principais de seu retorno estão apresentados nas imagens abaixo.
 
 <div align="center">
   <img
@@ -233,7 +233,7 @@ A hipótese da lista abaixo que foi selecionada para andamento do processo foi a
 > [!TIP]
 > Problemas no circuito que preserva as configurações não foram listados por conta de na etapa 2 ser considerado que ele está passando energia. Isso foi importante para eliminar uma possibilidade.
 
-### Lista de provável causa:
+### Lista de prováveis causas:
 
 1. **Bateria principal e bateria CMOS do notebook no fim da vida útil**
 2. Carregador do notebook não carregando a bateria principal e bateria CMOS no fim da vida útil.
@@ -690,9 +690,13 @@ Concluindo esta etapa neste ponto, optou-se por não aprofundar este possível p
 
 ## 6. Observar Resultados & Verificar
 
-Passada toda a aplicação das alterações planejadas, é o momento de conferir a **estabilidade** da resolução. Deve ser garantido, por meio de teste minucioso, se o problema foi solucionado. E também se outro problema não foi introduzido.
+Passada toda a aplicação das alterações planejadas, é o momento de conferir a **estabilidade** da resolução. Deve ser garantido, por meio de teste minucioso, se o problema foi solucionado e também se outro problema não foi introduzido.
 
-Três coisas foram observadas: o problema principal, o uso normal do notebook com o novo componente e o possível surgimento de outro problema advindo da desmontagem. Pelo menos duas vezes o dispositivo foi desligado e inicializado e simulado seu uso normal, e testado principalmente o som, já que exigiu a desconexão dele. Já foi constado uma vez que o dispositivo preservou as configurações, no passo anterior, mas por garantia foi testado novamente e em todas inicializações e já logo carregava o sistema operacional. Junto foi constado que a bateria estava funcionando corretamente e não apresentava desligamento inesperado. E também nenhuma anomalia foi identificada no som ou com outro componente.
+Após o reparo, foram realizadas verificações para validar a solução do problema original, o funcionamento do notebook em condições normais de uso e a integridade dos demais componentes após a desmontagem.
+
+O dispositivo foi desligado e inicializado pelo menos duas vezes, com simulação de uso normal e atenção especial ao sistema de áudio, cuja desconexão foi necessária durante o procedimento. Embora a preservação das configurações já tivesse sido verificada na etapa anterior, o teste foi repetido para garantir sua integridade. Em todas as inicializações, o sistema operacional foi carregado normalmente, sem intercorrências.
+
+Também foi verificado o funcionamento da bateria, sem evidências de desligamentos inesperados, superaquecimento ou comportamentos anormais. Por fim, não foram identificadas falhas no sistema de áudio nem anomalias nos demais componentes avaliados.
 
 <div align="center">
   <br />
@@ -710,9 +714,7 @@ Três coisas foram observadas: o problema principal, o uso normal do notebook co
 > Constado que foi solucionado e não havendo mais nenhuma necessidade de abertura, todos os parafusos podem ser parafusados.
 > É importante ter mantido eles organizados para evitar perda e confusão.
 
-<!-- TODO: continuar aqui - averiguando o subtópico de resultado de cada passo e terminhando documentação -->
-
-### Resultado e verificação:
+### Resultado pós mudanças:
 
 Notebook inicializando normalmente sem nenhuma intervenção e sem nenhum outro problema.
 
@@ -720,11 +722,33 @@ Notebook inicializando normalmente sem nenhuma intervenção e sem nenhum outro 
 
 ## 7. O problema foi resolvido?
 
-Esta é a parte onde se decide iterar ou não no processo. Como o notebook estava estável e sem apresentar nenhuma anomalia, não se iterou. Caso ainda persistisse o problema, teria de voltar desde o passo 1, onde se define o problema. Porque poderia não ter percebido algo ou então alguma causa menos provável que provoca o problema foi descartada.
+Esta é a parte onde se decide iterar ou não no processo. Como o notebook estava estável e sem apresentar nenhuma anomalia, não se iterou. Caso ainda persistisse o problema, teria de voltar ao passo 1, onde se define o problema. Porque poderia não ter percebido algo ou então alguma causa menos provável descartada que era a causa verdadeira.
+
+### O problema persiste?
+
+Problema não persistiu, podendo ser documentado.
 
 
 > [!NOTE]
->***Passo 8 é a própria documentação**
+> ***O passo 8 é a própria documentação.** 
+> Essencialmente, ela deve conter:
+> * O problema original.
+> * Os passos realizados para a resolução.
+> * O resultado final.
+>
+> A documentação, em formato de base de conhecimento técnica, neste repositório está em: 
+> <a href="knowledge-base.md"><strong>➡️ Base de Conhecimento Técnica</strong></a>
+
+> [!NOTE]
+> **Importância da documentação de troubleshooting em suporte de TI**
+>
+> - **Rastreabilidade:** Mantém o histórico dos problemas, procedimentos e soluções aplicadas.
+> - **Reutilização do conhecimento:** Facilita a resolução de problemas semelhantes no futuro.
+> - **Eficiência:** Reduz retrabalho, testes desnecessários e tempo de diagnóstico.
+> - **Padronização:** Promove consistência nos procedimentos técnicos.
+> - **Continuidade do suporte:** Facilita a transferência de informações entre profissionais.
+> - **Validação:** Registra evidências de que a solução foi eficaz e o equipamento está funcionando adequadamente.
+> - **Desenvolvimento profissional:** Demonstra capacidade de investigação, raciocínio lógico, organização e comunicação técnica.
 
 ---
 

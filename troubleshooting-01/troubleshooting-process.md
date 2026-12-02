@@ -247,8 +247,7 @@ Do 1 ao 3 são feitas ações para garantir que é a bateria. Ao completar o pas
 ### Plano caso seja a bateria principal e a bateria CMOS
 
 1. Realizar reset da bateria e testar se volta a carregar (critério de aprovação: LED de carga ativo e incremento de percentual no SO).
-2. Checar saúde da bateria pelo diagnóstico de gerenciamento de energia do Windows (`powercfg`), avaliando comunicação com o controlador e desgaste (critério de arovação: comunicação normal e capacidade retida acima de 50% da original).
-3. Checar carregador:
+2. Checar saúde da bateria pelo diagnóstico de gerenciamento de energia do Windows (`powercfg`), avaliando comunicação com o controlador e desgaste (critério de aprovação: comunicação normal e capacidade retida acima de 50% da original).3. Checar carregador:
     - 3.1. Inspecionar visualmente (cabo, conector P4 e carcaça).
     - 3.2. Aferir tensão de saída com multímetro (critério de aprovação: dentro de ±5% dos 19 V nominais, ou seja, entre 18,05 V e 19,95 V).
 4. Se o carregador estiver fora da especificação:
@@ -256,7 +255,7 @@ Do 1 ao 3 são feitas ações para garantir que é a bateria. Ao completar o pas
 5. Caso os testes confirmem falha nas baterias:
     - 5.1. Desmontar o equipamento seguindo protocolo ESD e desconectar a bateria principal.
     - 5.2. Verificar especificações da bateria original (modelo, tensão e conector).
-    - 5.3. Medir tensão da pilha CMOS (critério de aprovação: próxima à tensão nominal de 3 V) e substituí-la caso esteja descarregada.
+    - 5.3. Medir tensão da pilha CMOS (critério de aprovação: próxima à tensão nominal de 3 V) e substituí-la caso esteja descarregada.    
     - 5.4. Instalar a nova bateria principal compatível, reconfigurar o modo de boot (`Legacy`) na BIOS e testar operação e retenção das configurações após desligamento completo sem tomada.
     - 5.5. Caso as configurações da BIOS ainda não sejam preservadas mesmo com ambas as baterias novas:
         - 5.5.1. Avaliar se a falha compromete o uso principal após a instalação da bateria principal ou se exige intervenção invasiva na placa-mãe (circuito RTC/diodo) para decidir entre contenção segura ou escalonamento.
@@ -290,8 +289,8 @@ Uma matriz de testes fornece de forma mais rápida e resumida os resultados dos 
 
 Seguindo o plano, realizou-se o reset da bateria. Para tal procedimento, um objeto recomendado a ser introduzido é um clipe de papel (de preferência com o arame com uma ponta reta). O equipamento deve estar desconectado do adaptador de energia e totalmente desligado. O clipe deve ser inserido até alcançar o componente (que nesse caso não é um botão que dá para sentir "clique" ao pressionar) e pressionado (sem forçar) por 5 segundos. Depois, esperar mais alguns segundos, para dissipar energia, e então conectar a fonte ao notebook e ligá-lo.
 
->[!WARNING]
-> Pressionar apenas um pouco. Pois o componente é tátil não um botão e apesar de não sentir o "clique", ele funciona sem pressão excessiva. Forçá-lo pode deformá-lo.
+> [!WARNING]
+> Pressionar apenas levemente. Nesse modelo, a microchave (*micro-switch*) interna não oferece retorno tátil ("clique" mecânico) perceptível ao toque, mas aciona sem necessidade de força. Pressionar em excesso pode danificar.
 
 <div align="center">
   <br />
@@ -344,7 +343,7 @@ Tecla Windows > digitar "prompt de comando" > botão direito > "Executar como ad
 > [!NOTE]
 > `C:\Windows\System32` é o caminho onde se armazenam os arquivos gerados se for executado como administrador.
 
-A imagem abaixo mostra o maior indicativo de que a bateria estava no fim da vida útil. A capacidade energética em mWh (miliwatt-hora) informada da última carga total apontava em cerca de 35% (12994 mWh) do total (37 mWh). Um desgaste de 24006 mWh (aproximadamente 65%).
+A imagem abaixo mostra o maior indicativo de que a bateria estava no fim da vida útil. A capacidade energética informada da última carga total apontava 12.994 mWh frente aos 37.000 mWh (37 Wh) originais — cerca de 35% da capacidade projetada, representando um desgaste de 24.006 mWh (aproximadamente 65%).
 
 <div align="center">
   <br />
@@ -358,7 +357,7 @@ A imagem abaixo mostra o maior indicativo de que a bateria estava no fim da vida
   <p>&nbsp;</p>
 </div>
 
-Além disso, no resultado do `batteryreport`, nem havia registro de capacidades recentes. Pode-se concluir que nem havia uma comunicação com o sistema da bateria; provavelmente não havia carga para isso ou estava bloqueado por segurança. 
+Além disso, no `batteryreport`, não havia registros recentes de histórico de ciclos de carga e descarga, o que é coerente com o fato de a bateria permanecer estagnada em 0%. Enquanto o `powercfg /energy` ainda conseguia ler os parâmetros estáticos do controlador da bateria (BMS), a ausência de variação de carga impedia o registro de histórico ativo de uso.
 
 > [!IMPORTANT]
 > **Cálculo da capacidade restante:**
@@ -556,7 +555,7 @@ A melhor encontrada na cotação, em relação a preço e a confiabilidade da ma
   <p>&nbsp;</p>
 </div>
 
-Dias depois, com a chegada da encomenda, foi averiguado, primeiramente o estado. Por inspeção visual, foi verificado se estava em boas condições, se havia sinal de curto, se fios e conexões estavam íntegros, se as especificações da etiqueta eram as do anúncio e principalmente, se encaixava. A única diferença notada da original era que essa nova tinha as cores diferentes nos fios do meio (provavelmente de comunicação), o que não significa incompatibilidade, mas sim apenas a padronização que o fabricante adota, e eram um pouco mais grossos, isso é até vantagem, se encaixa normal, porque significa menor resistência elétrica.
+Dias depois, com a chegada da encomenda, foi averiguado primeiramente o estado físico do componente. Por inspeção visual, verificou-se a integridade da carcaça, ausência de sinais de curto, firmeza dos fios e do conector, conformidade das especificações da etiqueta com o anúncio e encaixe mecânico. A única diferença visual em relação à original era a cor dos fios centrais (linhas de comunicação/termistor) e o isolamento ligeiramente mais espesso, o que reflete apenas a padronização construtiva do fabricante e não implica incompatibilidade elétrica.
 
 Posicionada a nova bateria seguindo como a original estava, com uma leve torcida na fiação, seguiu-se para os testes e a calibragem dela (recomendado pelo fabricante). 
 
@@ -618,7 +617,7 @@ Após o procedimento, o notebook ligou e retomou a sessão hibernada. Como a hib
 > [!NOTE]
 > **Desvio controlado na ordem de execução:** Embora o plano previsse a validação conjunta após a chegada da bateria principal, a pilha CMOS (CR2032) foi medida e substituída antecipadamente durante o período de espera pela entrega da bateria principal, aproveitando que o notebook já estava desmontado.
 
-Feita a aferição da tensão da pilha CR2032 original (mesma configuração do multímetro em tensão contínua), constatou-se 0 V. Ela foi substituída por uma célula nova e realizou-se um teste parcial de salvamento da BIOS apenas com a nova pilha CMOS instalada (sem a bateria principal conectada). O resultado foi que, mesmo com a nova célula, o horário e as configurações da BIOS não eram mantidos após remover a fonte.
+Feita a aferição da tensão da pilha CR2032 original fora do soquete (com o multímetro na escala de tensão contínua), constatou-se 0 V. Ela foi substituída por uma célula nova (~3 V) e realizou-se um teste parcial de salvamento da BIOS apenas com a nova pilha CMOS instalada (sem a bateria principal conectada). O resultado foi que, mesmo com uma célula nova instalada no soquete, o horário e as configurações da BIOS não eram mantidos após remover a fonte.
 
 Uma pesquisa foi feita para se ter uma resposta acerca disso, entender o porquê e se possível solucionar. Dois vídeos do canal "Disk Rekuperar - Rodrigo Lacerda" (https://www.youtube.com/watch?v=WaeN5INrzFE e https://www.youtube.com/watch?v=xP1v34YLTew) abordaram algumas possibilidades. Pode ser um diodo, o cristal de 32 kHz, dentre outras causas. 
 
@@ -668,7 +667,7 @@ Como uma segundo opinião, consultou-se duas IAs, Gemini (do Google) e ChatGPT (
     width="500"
   />
   <br />
-  <sub><i>Imagem 22 — (ChatGPT) Ressalva de que a bateria principal está envolvida.</i></sub>
+  <sub><i>Imagem 22 — (ChatGPT) Ressalva de que a bateria principal está envolvida no circuito de retenção de cofigurações.</i></sub>
   <p>&nbsp;</p>
 </div>
 
@@ -724,6 +723,33 @@ Esta é a parte onde se decide iterar ou não no processo. Como o notebook estav
 
 Problema não persistiu, podendo ser documentado.
 
+
+### Recomendação Preventiva: Padronização para Boot UEFI
+
+> [!IMPORTANT]
+> **Nota Preventiva (Opcional — Não Aplicado):**  
+>
+> Embora a substituição da bateria principal resolva o problema de preservação das configurações da BIOS, outra medida preventiva é manter o disco no padrão de particionamento compatível com a inicialização UEFI nativa, mediante conversão de MBR para GPT com o `MBR2GPT` (no caso do Windows), caso o equipamento ofereça suporte. Dessa forma, mesmo que a bateria defeituosa provoque a restauração das configurações do firmware a cada perda de energia, o disco já estará no formato esperado para a inicialização UEFI, evitando a necessidade de reconfigurar o modo de inicialização a cada ocorrência. Antes de realizar a conversão, faça um backup dos dados e valide a compatibilidade do equipamento e da estrutura do disco.
+>
+> Abaixo estão os requisitos para o uso do MBR2GPT 
+>
+> | Requisito | Condição |
+> |---|---|
+> | Sistema operacional | Windows 10 versão 1703 ou posterior, ou Windows 11 |
+> | Disco | Básico, não dinâmico |
+> | Disco do sistema | Deve conter o sistema operacional a ser convertido |
+> | Particionamento | MBR |
+> | Partições primárias | No máximo 3 |
+> | Partição estendida/lógica | Não pode existir |
+> | Partição ativa | Uma partição deve estar marcada como ativa e ser reconhecida como partição do sistema |
+> | Espaço para GPT | Espaço não particionado suficiente no início e no final do disco |
+> | BCD | Deve conter uma entrada padrão de sistema operacional apontando para uma partição do Windows |
+> | Identificação dos volumes | Os identificadores dos volumes com letras de unidade devem ser recuperáveis |
+> | Tipos de partição | Devem ser reconhecidos pelo Windows ou possuir mapeamento definido com `/map` |
+> | Partição EFI | Deve ser possível reutilizar uma partição existente ou criar uma nova |
+> | BitLocker | A proteção deve estar suspensa, caso esteja habilitado |
+> | Firmware | Deve oferecer suporte à inicialização UEFI |
+> | Inicialização após conversão | O firmware deve ser configurado para inicializar em UEFI |
 
 > [!NOTE]
 > **O passo 8 é a própria documentação.**
@@ -782,6 +808,8 @@ Problema não persistiu, podendo ser documentado.
 - Processo de calibragem da nova bateria, pela bringIT: https://suporte.bringit.com.br/hc/pt-br/articles/200970947-Como-calibrar-a-bateria-do-meu-notebook 
 
 - Artigo sobre conserto de baterias de notebook e sobre medição delas: https://www.batteryuniversity.com/article/bu-911-how-to-repair-a-laptop-battery 
+
+- Documentação oficial da Microsoft sobre a ferramenta MBR2GPT: https://learn.microsoft.com/pt-br/windows/deployment/mbr-to-gpt
 
 - Como converter de legacy para UEFI: https://www.youtube.com/watch?v=qagvw8iRPJ4 
 

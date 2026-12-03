@@ -4,9 +4,13 @@
 <p align="center">
   <b><big><a href="../README.md">⬅️ Voltar ao Índice Geral do Repositório</a></big></b> &nbsp;|&nbsp; <b><big><a href="knowledge-base.md">➡️ Base de Conhecimento Técnica</a></big></b>
 </p>
- 
-> [!IMPORTANT]
->🚧  Escrita em andamento! Podem estar faltando partes ou a estrutura não estar adequada. 🚧 
+
+## Resumo Executivo
+
+* **Objetivo:** Demonstrar a aplicação estruturada do ciclo de *troubleshooting* em 8 passos (*Cisco IT Customer Support Basics*) na resolução de um incidente real de hardware e firmware.
+* **Cenário Avaliado:** Notebook Acer Aspire E5-573G-74Q5 apresentando perda de configurações da BIOS (reset de *Legacy* para *UEFI* com erro `No Bootable Device`) e falha de carregamento da bateria.
+* **Abordagem:** Isolamento de causa raiz, inspeção visual, diagnóstico via CLI (`powercfg`), aferição elétrica com multímetro, protocolos ESD, matriz de testes e gestão de risco/escopo (*triage*).
+* **Desfecho:** Identificação da degradação da bateria principal como causa raiz efetiva, substituição validada em testes de estabilidade e decisão para contenção segura de comportamento secundário no circuito RTC/CMOS.
 
 > [!NOTE]
 > **Vídeo do procedimento**
@@ -38,14 +42,13 @@ flowchart TD
 
 ## 📍 Sumário
 
-* **[Passos da resolução](#passos)**
-  * **[1. Definição do problema](#1-definicao-problema)**
-  * **[2. Informações detalhadas](#2-informacoes-detalhadas)**
-  * **[3. Identificação da provável causa](#identificacao-da-provavel-causa)**
-  * **[4. Plano para a resolução](#plano-para-a-solucao)**
-  * **[5. Implementar o plano](#implementar-plano)**
-  * **[6. Observar Resultados & Verificar](#observar-resultados-verificar)**
-  * **[7. O problema foi resolvido?](#problema-resolvido)**
+* **[1. Definição do problema](#1-definicao-problema)**
+* **[2. Informações detalhadas](#2-informacoes-detalhadas)**
+* **[3. Identificação da provável causa](#identificacao-da-provavel-causa)**
+* **[4. Plano para a resolução](#plano-para-a-solucao)**
+* **[5. Implementar o plano](#implementar-plano)**
+* **[6. Observar Resultados & Verificar](#observar-resultados-verificar)**
+* **[7. O problema foi resolvido?](#problema-resolvido)**
 * **[Referências](#referencias)**
 
 ---
@@ -54,9 +57,9 @@ flowchart TD
 
 ## 1. Definição do problema 
 
-Na etapa inicial o problema deve ser definido claramente por seus sintomas e onde de fato ocorre. Isso a fim de definir o **escopo** e se concentrar em onde realmente uma alteração fará efeito, para uma resolução rápida.
+Na etapa inicial o problema deve ser definido claramente por seus sintomas e onde de fato ocorre. Isso a fim de definir o **escopo** e se concentrar em onde realmente uma alteração fará efeito para uma resolução rápida.
 
-O problema principal que incomodava o usuário é a inicialização, que ele tinha que intervir na maioria das vezes para iniciar. Ele ligava o notebook, a tela ligava junto com o cooler e a luz de energia, e então desligava tudo; isso duas ou três vezes. Então, na próxima vez que isso ocorria aparece o logo da Acer (Post) e logo após o aviso `NO BOOTABLE DEVICE`. O que o usuário fazia para contornar isso é alterar o modo de inicialização de UEFI (padrão do firmware) para Legacy, na BIOS, na maior parte das inicializações. 
+O problema principal que incomodava o usuário é a inicialização, que ele tinha que intervir na maioria das vezes para iniciar. Ele ligava o notebook, a tela ligava junto com o cooler e a luz de energia, e então desligava tudo; isso duas ou três vezes. Então, na próxima vez que isso ocorria aparece o logo da Acer (Post) e logo após o aviso `NO BOOTABLE DEVICE`. O que o usuário fazia para contornar isso é alterar o modo de inicialização de UEFI (padrão do firmware) para Legacy, na BIOS. Porém, isso era necessário, nos últimos tempos, em todas as inicializações. 
 
 <div align="center">
   <br />
@@ -78,7 +81,9 @@ O problema principal que incomodava o usuário é a inicialização, que ele tin
   <p>&nbsp;</p>
 </div>
 
-Mas ocorria também a questão da bateria não reter carga, que já vinha um tempo assim; a bateria era original e de 2015, então o usuário já sabia que precisaria trocar, no entanto, como o notebook ainda estava funcionando mesmo com a bateria ruim (como um desktop) ele a deixou assim, mas o que realmente incomodava era a questão de ter que intervir a cada inicialização.
+Mas ocorria também a questão da bateria não reter carga, que já vinha um tempo assim. Conforme relato, por mais que se deixasse por horas a fio, a porcentagem não alterava de 0%. E somente ligava conectado à energia e, se desconectado do cabo de alimentação, o aparelho desligava.
+
+A bateria era original e de 2015, então o usuário já sabia que precisaria trocar, no entanto, como o notebook ainda estava funcionando mesmo com a bateria ruim (como um desktop) ele a deixou assim. Mas o que realmente incomodava era a questão de ter que intervir a cada inicialização.
 
 <div align="center">
   <br />
@@ -88,7 +93,7 @@ Mas ocorria também a questão da bateria não reter carga, que já vinha um tem
     width="500"
   />
   <br />
-  <sub><i>Imagem 3 — A porcentagem informada pelo sistema operacional permanece em 0%.</i></sub>
+  <sub><i>Imagem 3 — A porcentagem de carga informada pelo sistema operacional sem mudança.</i></sub>
   <p>&nbsp;</p>
 </div>
 
@@ -109,7 +114,7 @@ Portanto, eram dois problemas, um de inicialização e outro de bateria, que pod
 >
 > ## Por que não inicializa no modo de inicialização UEFI, padrão do firmware nesse caso?
 >
-> Cada modo utiliza um mecanismo diferente para localizar e executar os arquivos de inicialização nos dispositivos conectados, como HDDs, SSDs e pendrives. No caso, o sistema operacional havia sido instalado em um disco com particionamento MBR, utilizando o modo Legacy. Nesse modo, a inicialização ocorre por meio do código de boot localizado no MBR do disco.
+> Cada modo utiliza um mecanismo diferente, e diferentes formatos de particionamento, para localizar e executar os arquivos de inicialização nos dispositivos conectados, como HDDs, SSDs e pendrives. No caso, o sistema operacional havia sido instalado em um disco com particionamento MBR, utilizando o modo Legacy. Nesse modo, a inicialização ocorre por meio do código de boot localizado no MBR do disco.
 >
 >Já no modo UEFI, o firmware procura um carregador de inicialização no formato EFI (`.efi`), normalmente armazenado em uma partição específica chamada EFI System Partition (ESP), geralmente formatada em FAT32. Em instalações convencionais do Windows, essa configuração exige que o disco do sistema utilize o particionamento GPT.
 >
@@ -128,11 +133,11 @@ Portanto, eram dois problemas, um de inicialização e outro de bateria, que pod
 
 ## 2. Informações detalhadas
 
-Nesta etapa, mais informações são buscadas com base no problema definido. Ou seja, enquanto na etapa anterior era buscado O QUE ERA, agora se busca: "Desde quando isso ocorre", "algo que foi alterado antes do funcionamento normal", etc. Com estas informações o que se tinha do problema deixa apenas de ser uma definição dele para uma descrição mais completa dele, de seu "entorno" e de seu histórico. Essas informações a mais, unidas, ajudam a obter **pistas** sobre a provável causa.
+Nesta etapa, mais informações são buscadas com base no problema definido. Ou seja, enquanto na etapa anterior era buscado O QUE ERA, agora se busca: desde quando ocorre, algo alterado antes do funcionamento normal, etc. Com estas informações o que se tinha do problema deixa apenas de ser uma definição dele para uma descrição mais completa dele, de seu "entorno" e de seu histórico. Essas informações a mais, unidas, ajudam a obter **pistas** sobre a provável causa.
 
-Foi apurado se algo havia sido alterado no dispositivo antes do surgimento das falhas na inicialização, já que configurações incorretas ou outros eventos podem provocar o sintoma. O histórico indicou que os erros começaram há cerca de três anos, em paralelo a desligamentos inesperados causados por leitura incorreta da porcentagem da bateria. Mais recentemente, as falhas se tornaram mais frequentes e, após uma calibração feita para corrigir a indicação de carga, a bateria parou de carregar e o notebook passou a funcionar apenas conectado à tomada.
+Foi apurado se algo havia sido alterado no dispositivo antes do surgimento das falhas na inicialização, já que configurações incorretas ou outros eventos podem provocar o sintoma. O histórico indicou que os erros começaram há cerca de três anos, em paralelo a desligamentos inesperados causados por leitura incorreta da porcentagem da bateria. Mais recentemente, as falhas se tornaram mais frequentes e, após uma calibração feita para corrigir a indicação de carga (processo de descarregar completamente e carregar novamente, que pode corrigir erro de registro de porcentagem mas gerar desgaste), a bateria parou de carregar e o notebook passou a funcionar apenas conectado à tomada.
 
-Um teste rápido foi realizado para validar a relação com a degradação da bateria: alterar uma configuração na BIOS, desligar o notebook mantendo-o na tomada e verificar se o ajuste permanecia salvo. As configurações foram mantidas com o carregador conectado, mas se perderam após algum tempo fora da tomada. Isso indicou que a energia da fonte chega ao circuito de alimentação e à memória de configuração, e que a bateria auxiliava na retenção quando o equipamento ficava desconectado.
+Com base nisso, um teste rápido foi realizado para validar a relação com a degradação da bateria: alterar uma configuração na BIOS, desligar o notebook mantendo-o na tomada e verificar se o ajuste permanecia salvo. As configurações foram mantidas com o carregador conectado, mas se perderam após algum tempo fora da tomada. Isso indicou que a energia da fonte chega ao circuito de alimentação e à memória de configuração, e que a bateria auxiliava na retenção quando o equipamento ficava desconectado.
 
 <div align="center">
   <br />
@@ -150,8 +155,7 @@ Então, principalmente pela inicialização apresentar mais vezes o erro em sequ
 
 ### Detalhes:
 
-- Porcentagem da bateria indicando valor incorreto.
-- Após calibração sem retenção de carga, o notebook passou a depender da tomada.
+- Após tentativa de calibração o notebook passou a depender da tomada, sem retenção de carga.
 - Falhas de inicialização se intensificaram após a tentativa de calibração.
 - Quando conectado à energia após desligado, as configurações são mantidas na inicialização seguinte.
 
@@ -247,7 +251,8 @@ Do 1 ao 3 são feitas ações para garantir que é a bateria. Ao completar o pas
 ### Plano caso seja a bateria principal e a bateria CMOS
 
 1. Realizar reset da bateria e testar se volta a carregar (critério de aprovação: LED de carga ativo e incremento de percentual no SO).
-2. Checar saúde da bateria pelo diagnóstico de gerenciamento de energia do Windows (`powercfg`), avaliando comunicação com o controlador e desgaste (critério de aprovação: comunicação normal e capacidade retida acima de 50% da original).3. Checar carregador:
+2. Checar saúde da bateria pelo diagnóstico de gerenciamento de energia do Windows (`powercfg`), avaliando comunicação com o controlador e desgaste (critério de aprovação: comunicação normal e capacidade retida acima de 50% da original).
+3. Checar carregador:
     - 3.1. Inspecionar visualmente (cabo, conector P4 e carcaça).
     - 3.2. Aferir tensão de saída com multímetro (critério de aprovação: dentro de ±5% dos 19 V nominais, ou seja, entre 18,05 V e 19,95 V).
 4. Se o carregador estiver fora da especificação:
@@ -255,7 +260,7 @@ Do 1 ao 3 são feitas ações para garantir que é a bateria. Ao completar o pas
 5. Caso os testes confirmem falha nas baterias:
     - 5.1. Desmontar o equipamento seguindo protocolo ESD e desconectar a bateria principal.
     - 5.2. Verificar especificações da bateria original (modelo, tensão e conector).
-    - 5.3. Medir tensão da pilha CMOS (critério de aprovação: próxima à tensão nominal de 3 V) e substituí-la caso esteja descarregada.    
+    - 5.3. Medir tensão da pilha CMOS (critério de aprovação: próxima à tensão nominal de 3 V) e substituí-la caso esteja descarregada.
     - 5.4. Instalar a nova bateria principal compatível, reconfigurar o modo de boot (`Legacy`) na BIOS e testar operação e retenção das configurações após desligamento completo sem tomada.
     - 5.5. Caso as configurações da BIOS ainda não sejam preservadas mesmo com ambas as baterias novas:
         - 5.5.1. Avaliar se a falha compromete o uso principal após a instalação da bateria principal ou se exige intervenção invasiva na placa-mãe (circuito RTC/diodo) para decidir entre contenção segura ou escalonamento.
@@ -516,8 +521,6 @@ Os em destaque acima são os que tem maior importância na escolha da nova ou qu
 
 > [!NOTE]
 >
-> [!NOTE]
->
 > A regra mais segura é adquirir uma bateria o mais próxima possível da original, o que não exige que todos os valores numéricos sejam idênticos. A tabela abaixo resume as principais especificações:
 >
 > | Característica | Recomendação |
@@ -667,7 +670,7 @@ Como uma segundo opinião, consultou-se duas IAs, Gemini (do Google) e ChatGPT (
     width="500"
   />
   <br />
-  <sub><i>Imagem 22 — (ChatGPT) Ressalva de que a bateria principal está envolvida no circuito de retenção de cofigurações.</i></sub>
+  <sub><i>Imagem 22 — (ChatGPT) Ressalva de que a bateria principal está envolvida no circuito de retenção de configurações.</i></sub>
   <p>&nbsp;</p>
 </div>
 
@@ -754,10 +757,10 @@ Problema não persistiu, podendo ser documentado.
 > [!NOTE]
 > **O passo 8 é a própria documentação.**
 >
-> Essencialmente, ela deve conter:
-> * O problema original.
-> * Os passos realizados para a resolução.
-> * O resultado.
+> Essencialmente, uma documentação deve conter:
+> * O **problema** original.
+> * Os **passos** realizados para a resolução.
+> * O **resultado**.
 >
 > A documentação em formato de base de conhecimento técnica neste repositório está em:
 > <a href="knowledge-base.md"><strong>➡️ Base de Conhecimento Técnica</strong></a>
@@ -821,4 +824,4 @@ Problema não persistiu, podendo ser documentado.
   <b><big><a href="#topo">⬆️ Voltar ao Topo</a></big></b> &nbsp;|&nbsp;
   <b><big><a href="../README.md">⬅️ Voltar ao Índice Geral do Repositório</a></big></b> &nbsp;|&nbsp;
   <b><big><a href="knowledge-base.md">➡️ Base de Conhecimento Técnica</a></big></b>
-</p>
+</p>  

@@ -1,21 +1,19 @@
 <a id="topo"></a>
 
-# Base de Conhecimento Técnica (Knowledge Base) **KB-HW-202607-01**	Falha de Inicialização e bateria
+# Base de conhecimento técnica (Knowledge Base) — **KB-HW-202607-01**: falha de Inicialização e bateria
 
 <p align="center">
   <b><big><a href="../README.md">⬅️ Voltar ao Índice Geral do Repositório</a></big></b> &nbsp;|&nbsp; <b><big><a href="troubleshooting-process.md">➡️ Processo de resolução</a></big></b>
 </p>
 
-> [!IMPORTANT]
->🚧  Escrita em andamento! Podem estar faltando partes ou a estrutura não estar adequada. 🚧 
+Esta é a documentação que apresenta o incidente de uma forma concisa para rápida consulta.
 
-Esta é a documentação que apresenta o incidente de uma forma conscisa para rápida consulta.
+## **CÓDIGO DO ARTIGO:** KB-HW-202607-01
 
-**CÓDIGO DO ARTIGO:** 01
-**TÍTULO:** Falha de Inicialização com erro `NO BOOTABLE DEVICE` e problema de bateria
+## **TÍTULO:** Falha de inicialização com erro `NO BOOTABLE DEVICE` e problema de bateria
 
 |   |   |
-|:---:|:---|
+|:---|:---|
 | **CATEGORIA** | Hardware e Software |
 | **STATUS** | Publicado |
 | **VERSÃO** | 1.1 |
@@ -29,7 +27,7 @@ Esta é a documentação que apresenta o incidente de uma forma conscisa para r�
 | **AMBIENTE AFETADO** | Notebook com bateria em fim de vida útil e sistema operacional instalado para inicialização em modo Legacy (BIOS), enquanto o firmware está configurado para inicialização em modo UEFI por padrão. |
 | **CAUSA RAIZ** | Bateria principal no fim da vida útil, não retendo carga e não permitindo preservação das configurações da BIOS. |
 
-SOLUÇÃO DEFINITIVA:
+### SOLUÇÃO:
 
 1. Substituição da bateria:
 
@@ -55,7 +53,17 @@ SOLUÇÃO DEFINITIVA:
 
 1.11. Realizar os testes de autonomia e funcionamento com o carregador desconectado. 
 
-1.12. Executar a calibração da bateria por 2 vezes ou conforme orietado pelo fabricante da bateria.
+1.12. Executar a calibração da bateria por 2 vezes ou conforme orientado pelo fabricante da bateria.
+
+
+
+### Medidas preventivas: 
+
+<!-- Explicar uso correto da bateria para previnir desgaste e meximizar vida útil. -->
+
+- #### 
+
+- #### Padronização para modo de inicialização em UEFI (não aplicada neste incidente[^1]) 
 
 2. Convertendo o formato do disco:
   
@@ -84,11 +92,21 @@ CHAMADOS RELACIONADOS: #10492, #10521, #10603
 HISTÓRICO DE REVISÕES:
 
 
->[!NOTE]
->Mas os passos para chegar a esses dados são os descritos em **Passos da Resolução**, que de fato foram usados para resolver este problema. 
+> [!NOTE]
+> Os passos detalhados e mais explicativos demonstrando o processo de resolução recomendado no curso da Cisco Networking Academy, "IT Customer Support Basics", com pesquisa, hipóteses e testes, estão descritos em **Processo de resolução**. 
 
 <p align="center">
   <b><big><a href="#topo">⬆️ Voltar ao Topo</a></big></b> &nbsp;|&nbsp;
   <b><big><a href="../README.md">⬅️ Voltar ao Índice Geral do Repositório</a></big></b> &nbsp;|&nbsp;
   <b><big><a href="troubleshooting-process.md">➡️ Processo de resolução</a></big></b>
 </p>
+
+<!-- 
+=============================================
+============= Notas de rodapé =============== 
+=============================================
+-->
+
+[^1]: Optou-se por encerrar este ciclo de resolução apenas com a substituição da bateria principal, pois ela já supria a necessidade imediata de hardware e restaurava o funcionamento pleno do equipamento. Como há **planejamento futuro para instalar um SSD e realizar uma instalação limpa do sistema operacional em UEFI (padrão GPT), a conversão do HD atual foi dispensada**, já que a futura migração resolverá de forma definitiva o conflito entre BIOS Legacy e padrão UEFI.
+
+

@@ -4,7 +4,7 @@
 
 ## 📌 Visão Geral do Repositório
 
-Este repositório funciona como uma **Base de Conhecimento Técnica (Knowledge Base)** centrada na análise, diagnóstico e manutenção do notebook **Acer Aspire E 15 (E5-573G-74Q5)**. Portanto, conterá apenas incidentes deste equipamento em específico.
+Este repositório funciona como uma **Base de Conhecimento Técnica (Knowledge Base)** centrada na análise, diagnóstico e manutenção do notebook **Acer Aspire E 15 (E5-573G-74Q5)**. Portanto, conterá apenas **operações e incidentes** deste equipamento em específico.
 
 O objetivo principal é documentar a resolução de falhas de hardware, manutenção preventiva e upgrades de componentes utilizando uma metodologia estruturada de **isolamento de causa raiz**, servindo tanto como documentação de portfólio profissional quanto como guia de consulta pública.
 
@@ -19,8 +19,6 @@ O objetivo principal é documentar a resolução de falhas de hardware, manuten�
   <sub>O notebook.</sub>
   <p>&nbsp;</p>
 </div>
-
----
 
 ## 🛠️ Especificações Técnicas do Equipamento
 
@@ -47,7 +45,7 @@ Cada artigo deste repositório segue um identificador único no formato **`KB-[C
 | Componente | Significado | Descrição |
 | --- | --- | --- |
 | **`KB`** | Prefixo padrão | Identifica o documento como um artigo da Base de Conhecimento (*Knowledge Base*). |
-| **`[CAT]`** | Categoria técnica | Sigla da categoria associada à **causa raiz** do incidente (`HW`, `FW`, `OS`, `NET`, `SEC`). |
+| **`[CAT]`** | Categoria técnica | Sigla da categoria associada à melhoria ou **causa raiz** do incidente (`UPG`,`HW`, `FW`, `OS`, `NET`, `SEC`). |
 | **`AAAAMM`** | Ano e mês | Ano (4 dígitos) e mês (2 dígitos) de criação do registro (ex.: `202607` para julho de 2026). |
 | **`NN`** | Sequencial | Número sequencial de 2 dígitos (`01`, `02`...) dentro da mesma categoria e mês, evitando colisões de código. |
 
@@ -55,25 +53,38 @@ Cada artigo deste repositório segue um identificador único no formato **`KB-[C
 
 | Sigla | Categoria | Escopo |
 | --- | --- | --- |
-| **`HW`** | Hardware | Componentes físicos, bateria, fonte, memória, armazenamento e refrigeração. |
+| **`UPG`**	| Upgrade / Melhoria Planejada	| Aprimoramento por substituição/adição de peça/software. |
+| **`HW`** | Hardware | Componentes físicos (bateria, fonte, memória, armazenamento e refrigeração). |
 | **`FW`** | Firmware / Boot | Configurações de BIOS/UEFI, POST, tabelas de partição (MBR/GPT) e inicialização. |
 | **`OS`** | Sistema Operacional | Windows/Linux, ferramentas de linha de comando (CLI), drivers, serviços e registro. |
 | **`NET`** | Redes | Conectividade Wi-Fi/Ethernet, TCP/IP, DNS, DHCP e diagnóstico de rede. |
-| **`SEC`** | Segurança | Criptografia (BitLocker), controle de acesso, políticas locais e integridade de dados. |
+| **`SEC`** | Segurança | Medidas de proteção preventiva, controle de acesso, políticas locais, integridade de dados etc. |
 
-> **Exemplo prático:** O código **`KB-HW-202607-01`** representa o **1º artigo** da categoria **Hardware (`HW`)** criado em **julho de 2026 (`202607`)** (pasta: `kb-hw-202607-01-falha-boot-bateria/`).
+> [!NOTE]
+> **`UPG`** indica todos os procedimentos que **não são incidentes**, ou seja, não havia interrupção ou redução na qualidade do equipamento, mas se realizou uma operação focando em sua melhoria.
 
----
+> **Exemplo prático:** O código **`KB-HW-202607-01`** representa o **1º artigo** de incidente da categoria **Hardware (`HW`)** criado em **julho de 2026 (`202607`)** (pasta: `kb-hw-202607-01/`).
 
-## 📂 Índice de Incidentes & Chamados Documentados
 
-Abaixo está o registro de intervenções técnicas organizadas por subpastas. Cada incidente contém um relatório técnico detalhado em página única.
 
-| ID | Incidente / Atendimento | Categoria | Status | Link da Documentação |
+## 📂 Índice de Incidentes & Operações
+
+Abaixo está o registro de intervenções técnicas organizadas por subpastas. Cada incidente / operação contém um relatório técnico detalhado em página única.
+
+| ID | Incidente / Operação | Categoria | Status | Link da Documentação |
 | :---: | :--- | :--- | :---: | :---: |
-| **#01** | Falha de Inicialização, troca de bateria | Hardware e Software | 🟢 Concluído | [*Processo de resolução](./KB-HW-202607-01/troubleshooting-process.md)[^1] // [KB #01](./KB-HW-202607-01/knowledge-base.md) |
+| **KB-HW-202607-01** | Falha de bateria e inicialização | Hardware | 🟢 Concluído | [Processo de resolução](./KB-HW-202607-01/troubleshooting-process.md)[^1] // [KB-HW-202607-01](./KB-HW-202607-01/knowledge-base.md) |
 
----
+## 📋 Backlog Técnico & Manutenções Planejadas
+
+Pendências e melhorias programadas para o ciclo de vida do equipamento:
+
+| Código Previsto | Tipo | Descrição / Escopo | Origem | Status |
+| :--- | :--- | :--- | :--- | :--- |
+| **KB-HW-????-??** | Incidente / Preventiva | **Inspeção e testes no circuito responsável por preservar as configurações do modo de inicialização e a hora do BIOS/UEFI:** Falha na retenção das configurações do BIOS/UEFI e relógio (RTC) somente pela pilha CR2032, quando a bateria principal está desconectada. | Identificado em `KB-HW-202607-01` | 🟡 Pendente |
+| **KB-UPG-????-??** | Upgrade | **Migração de armazenamento (HDD → SSD):** Substituição do disco mecânico de 1 TB por SSD SATA III e instalação limpa do sistema. | Planejamento do ativo | 🟡 Pendente |
+
+
 
 ## 🔗 Mídias e Contato Profissional
 
@@ -81,6 +92,11 @@ Abaixo está o registro de intervenções técnicas organizadas por subpastas. C
 
 - 📁 **Repositório de Projetos:** [Voltar para a lista de projetos do GitHub](https://github.com/brenobergman?tab=repositories)
 
----
 
-[^1]: Processo de resolução incluído em específico ao incidente #01 **em específico** para mostrar o processo de resolução recomendado no curso da Cisco Networking Academy, *"IT Customer Support Basics"*.
+<!-- 
+=============================================
+============= Notas de rodapé =============== 
+=============================================
+-->
+
+[^1]: Processo de resolução incluído em específico ao incidente KB-HW-202607-01 **em específico** para mostrar o processo de resolução recomendado no curso da Cisco Networking Academy, *"IT Customer Support Basics"*.

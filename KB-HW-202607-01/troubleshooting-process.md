@@ -1,11 +1,11 @@
 <a id="topo"></a>
-# 🛠️ Processo de resolução de problema em 8 passos
+# 🛠️ Processo de resolução de problema em 8 passos aplicado a problema de inicialização e bateria de um notebook
 
 <p align="center">
   <b><big><a href="../README.md">⬅️ Voltar ao Índice Geral do Repositório</a></big></b> &nbsp;|&nbsp; <b><big><a href="knowledge-base.md">➡️ Base de Conhecimento Técnica</a></big></b>
 </p>
 
-## Resumo Executivo
+## Resumo executivo
 
 * **Objetivo:** Demonstrar a aplicação estruturada do ciclo de *troubleshooting* em 8 passos (*Cisco IT Customer Support Basics*) na resolução de um incidente real de hardware e firmware.
 * **Cenário Avaliado:** Notebook Acer Aspire E5-573G-74Q5 apresentando perda de configurações da BIOS (reset de *Legacy* para *UEFI* com erro `No Bootable Device`) e falha de carregamento da bateria.
@@ -47,8 +47,9 @@ flowchart TD
 * **[3. Identificação da provável causa](#identificacao-da-provavel-causa)**
 * **[4. Plano para a resolução](#plano-para-a-solucao)**
 * **[5. Implementar o plano](#implementar-plano)**
-* **[6. Observar Resultados & Verificar](#observar-resultados-verificar)**
+* **[6. Observar resultados & verificar](#observar-resultados-verificar)**
 * **[7. O problema foi resolvido?](#problema-resolvido)**
+* **[Conclusão](#conclusao)**
 * **[Referências](#referencias)**
 
 ---
@@ -135,7 +136,7 @@ Portanto, eram dois problemas, um de inicialização e outro de bateria, que pod
 
 Nesta etapa, mais informações são buscadas com base no problema definido. Ou seja, enquanto na etapa anterior era buscado O QUE ERA, agora se busca: desde quando ocorre, algo alterado antes do funcionamento normal, etc. Com estas informações o que se tinha do problema deixa apenas de ser uma definição dele para uma descrição mais completa dele, de seu "entorno" e de seu histórico. Essas informações a mais, unidas, ajudam a obter **pistas** sobre a provável causa.
 
-Foi apurado se algo havia sido alterado no dispositivo antes do surgimento das falhas na inicialização, já que configurações incorretas ou outros eventos podem provocar o sintoma. O histórico indicou que os erros começaram há cerca de três anos, em paralelo a desligamentos inesperados causados por leitura incorreta da porcentagem da bateria. Mais recentemente, as falhas se tornaram mais frequentes e, após uma calibração feita para corrigir a indicação de carga (processo de descarregar completamente e carregar novamente, que pode corrigir erro de registro de porcentagem, mas pode gerar desgaste), a bateria parou de carregar e o notebook passou a funcionar apenas conectado à tomada.
+Foi apurado se algo havia sido alterado no dispositivo antes do surgimento das falhas na inicialização, já que configurações incorretas ou outros eventos podem provocar o sintoma. O histórico indicou que os erros começaram há cerca de três anos, em paralelo a desligamentos inesperados causados por leitura incorreta da porcentagem da bateria. Mais recentemente, as falhas se tornaram mais frequentes e após uma calibração feita para corrigir a indicação de carga (processo de descarregar completamente e carregar novamente, que pode corrigir erro de registro de porcentagem, mas pode gerar desgaste), a bateria parou de carregar, o notebook passou a funcionar apenas conectado à tomada e a necessidade de intervenção na inicialização predominou.
 
 Com base nisso, um teste rápido foi realizado para validar a relação com a degradação da bateria: alterar uma configuração na BIOS, desligar o notebook mantendo-o na tomada e verificar se o ajuste permanecia salvo. As configurações foram mantidas com o carregador conectado, mas se perderam após algum tempo fora da tomada. Isso indicou que a energia da fonte chega ao circuito de alimentação e à memória de configuração, e que a bateria auxiliava na retenção quando o equipamento ficava desconectado.
 
@@ -161,7 +162,7 @@ Então, principalmente pela inicialização apresentar mais vezes o erro em sequ
 ### Detalhes:
 
 - Após tentativa de calibração o notebook passou a depender da tomada, sem retenção de carga.
-- Falhas de inicialização se intensificaram após a tentativa de calibração.
+- Falhas de inicialização se predominaram após a tentativa de calibração.
 - Quando conectado à energia após desligado, as configurações são mantidas na inicialização seguinte.
 
 <a id="identificacao-da-provavel-causa"></a>
@@ -298,7 +299,7 @@ Uma matriz de testes fornece de forma mais rápida e resumida os resultados dos 
 > [!IMPORTANT]
 > Uma rápida análise na matriz já confirma que era a bateria principal mesmo e destaca para averiguar o porquê de a CMOS, mesmo nova, não manter as configurações. 
 
-### 1. Reset da Bateria
+### 1. Reset da bateria
 
 Seguindo o plano, realizou-se o reset da bateria. Para tal procedimento, um objeto recomendado a ser introduzido é um clipe de papel (de preferência com o arame com uma ponta reta). O equipamento deve estar desconectado do adaptador de energia e totalmente desligado. O clipe deve ser inserido até alcançar o componente e pressionado (sem forçar) por 5 segundos. Depois, esperar mais alguns segundos, para dissipar energia, e então conectar a fonte ao notebook e ligá-lo.
 
@@ -697,7 +698,7 @@ Ao final dessa etapa, optou-se por não aprofundar essa investigação secundár
 
 <a id="observar-resultados-verificar"></a>
 
-## 6. Observar Resultados & Verificar
+## 6. Observar resultados & verificar
 
 Passada toda a aplicação das alterações planejadas, é o momento de conferir a **estabilidade** da resolução. Deve ser garantido, por meio de teste minucioso, se o problema foi solucionado e também se outro problema não foi introduzido.
 
@@ -724,7 +725,7 @@ Também foi verificado o funcionamento da bateria, sem evidências de desligamen
 
 ### Resultado pós-mudanças:
 
-**Notebook inicializando normalmente sem nenhuma intervenção e sem nenhum outro problema.**
+**Notebook inicializando normalmente, sem necessidade de intervenção, e operando normalmente por meio da bateria principal, sem depender de conexão à rede elétrica.**
 
 <a id="problema-resolvido"></a>
 
@@ -737,12 +738,28 @@ Esta é a parte onde se decide iterar ou não no processo. Como o notebook estav
 Problema não persistiu, podendo ser documentado.
 
 
-### Recomendação Preventiva: Padronização para Boot UEFI
+<a id="conclusao"></a>
+
+## Conclusão
+
+O efeito, advindo com o tempo, de aparecer a mensagem de `No Bootable Device` foi decorrente do fim da vida útil da bateria principal do notebook. Por isso que ele se apresentou mais intensivamente nos últimos tempos em que a bateria já não estava com suas células retendo energia e predominou quando ela já nem tinha uma resposta ao carregamento (porcentagem sem mudança de 0% e desligamento do notebook se desconectado da alimentação). 
+
+Os testes comprovaram a integridade de outros componentes que poderiam ser possíveis causas e então a substituição foi pautada por eles. Isso foi importante para garantir a validade da troca do componente antes de o realizar. O resultado após a substituição confirmou todo o diagnóstico pela estabilidade do aparelho. 
+
+No entanto, um possível problema secundário foi optado por não seguir em frente com testes/intervenções, por enquanto. As configurações do BIOS/UEFI e relógio (RTC) não foram mantidas somente conectada uma pilha CR2032 saudável, quando a bateria principal desconectada. Mas por se tratar de um problema irrelevante diante da estabilidade comprovada da nova bateria, foi decidido fazer a contenção segura de não aprofundar nesse ponto.
+
+<!-- Explicar uso correto da bateria para previnir desgaste e meximizar vida útil. -->
+
+### Recomendação preventiva 1: 
+
+### Recomendação preventiva 2: padronização para boot UEFI
 
 > [!IMPORTANT]
 > **Nota Preventiva (Opcional — Não Aplicado):**  
 >
 > Embora a substituição da bateria principal resolva o problema de preservação das configurações da BIOS, outra medida preventiva é manter o disco no padrão de particionamento compatível com a inicialização UEFI nativa, mediante conversão de MBR para GPT com o `MBR2GPT` (no caso do Windows), caso o equipamento ofereça suporte. Dessa forma, mesmo que a bateria defeituosa provoque a restauração das configurações do firmware a cada perda de energia, o disco já estará no formato esperado para a inicialização UEFI, evitando a necessidade de reconfigurar o modo de inicialização a cada ocorrência. Antes de realizar a conversão, faça um backup dos dados e valide a compatibilidade do equipamento e da estrutura do disco.
+>
+>Optou-se por encerrar este ciclo de resolução apenas com a substituição da bateria principal, pois ela já supria a necessidade imediata de hardware e restaurava o funcionamento pleno do equipamento. Como há **planejamento futuro para instalar um SSD e realizar uma instalação limpa do sistema operacional em UEFI (padrão GPT), a conversão do HD atual foi dispensada**, já que a futura migração resolverá de forma definitiva o conflito entre BIOS Legacy e padrão UEFI.
 >
 > Abaixo estão os requisitos para o uso do MBR2GPT 
 >

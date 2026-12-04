@@ -135,7 +135,7 @@ Portanto, eram dois problemas, um de inicialização e outro de bateria, que pod
 
 Nesta etapa, mais informações são buscadas com base no problema definido. Ou seja, enquanto na etapa anterior era buscado O QUE ERA, agora se busca: desde quando ocorre, algo alterado antes do funcionamento normal, etc. Com estas informações o que se tinha do problema deixa apenas de ser uma definição dele para uma descrição mais completa dele, de seu "entorno" e de seu histórico. Essas informações a mais, unidas, ajudam a obter **pistas** sobre a provável causa.
 
-Foi apurado se algo havia sido alterado no dispositivo antes do surgimento das falhas na inicialização, já que configurações incorretas ou outros eventos podem provocar o sintoma. O histórico indicou que os erros começaram há cerca de três anos, em paralelo a desligamentos inesperados causados por leitura incorreta da porcentagem da bateria. Mais recentemente, as falhas se tornaram mais frequentes e, após uma calibração feita para corrigir a indicação de carga (processo de descarregar completamente e carregar novamente, que pode corrigir erro de registro de porcentagem mas gerar desgaste), a bateria parou de carregar e o notebook passou a funcionar apenas conectado à tomada.
+Foi apurado se algo havia sido alterado no dispositivo antes do surgimento das falhas na inicialização, já que configurações incorretas ou outros eventos podem provocar o sintoma. O histórico indicou que os erros começaram há cerca de três anos, em paralelo a desligamentos inesperados causados por leitura incorreta da porcentagem da bateria. Mais recentemente, as falhas se tornaram mais frequentes e, após uma calibração feita para corrigir a indicação de carga (processo de descarregar completamente e carregar novamente, que pode corrigir erro de registro de porcentagem, mas pode gerar desgaste), a bateria parou de carregar e o notebook passou a funcionar apenas conectado à tomada.
 
 Com base nisso, um teste rápido foi realizado para validar a relação com a degradação da bateria: alterar uma configuração na BIOS, desligar o notebook mantendo-o na tomada e verificar se o ajuste permanecia salvo. As configurações foram mantidas com o carregador conectado, mas se perderam após algum tempo fora da tomada. Isso indicou que a energia da fonte chega ao circuito de alimentação e à memória de configuração, e que a bateria auxiliava na retenção quando o equipamento ficava desconectado.
 
@@ -172,7 +172,7 @@ Aqui é feita uma lista das causas possíveis, da mais simples e fácil a mais c
 
 Há a opção, para se ter mais certeza ou facilidade na resolução, de fazer pesquisa sobre o problema com as informações que se tem. Algumas formas de fazer a pesquisa incluem: consultar uma IA (consciente de que ela pode errar), ler fóruns online ou perguntar neles, consultar base de conhecimento de problemas conhecidos, ler artigos de sites.
 
-Neste problema, foi tentado obter ajuda dos artigos do suporte oficial da Acer, porque pode ter algo em específico que a fabricante do notebook pode trazer de informação, como ela é a detentora das informações sobre ele. No entanto, consultando pelo SN (Serial Number), foi descoberto que já não constam informações sobre o modelo. Como é um dispositivo antigo, é comum a descontinuidade da disposição das informações. Mas pela palavra-chave "No Bootable Device" na pesquisa geral pelos artigos foi encontrado um conteúdo, dentre muitos, relacionado com o problema. Porém, apenas falava sobre a alteração na BIOS do modo de inicialização. 
+Neste problema, foi tentado obter ajuda dos artigos do suporte oficial da Acer, porque pode ter algo em específico que o fabricante do notebook pode trazer de informação, como ela é a detentora das informações sobre ele. No entanto, consultando pelo SN (Serial Number), foi descoberto que já não constam informações sobre o modelo. Como é um dispositivo antigo, é comum a descontinuidade da disposição das informações. Mas pela palavra-chave "No Bootable Device" na pesquisa geral pelos artigos foi encontrado um conteúdo, dentre muitos, relacionado com o problema. Porém, apenas falava sobre a alteração na BIOS do modo de inicialização. 
 
 <div align="center">
   <br />
@@ -247,7 +247,7 @@ A hipótese da lista abaixo que foi selecionada para andamento do processo foi a
 
 ## 4. Plano para a resolução 
 
-Agora, com o escopo do que tem que ser resolvido, com as pistas do que pode ser e uma hipótese, é o momento de ter um roteiro de como trabalhar na resolução para que esta tenha êxito. Logo, um plano para como resolver é traçado a partir de uma hipótese do passo 3. Observe abaixo que ele pode ter alternativas dentro dele mesmo caso algo dê errado na própria hipótese selecionada, de acordo com o que for sendo obtido na resolução.
+Agora, com o escopo do que tem que ser resolvido, com as pistas do que pode ser e uma hipótese, é o momento de ter um roteiro de como trabalhar na resolução para que esta tenha êxito. Logo, um plano para como resolver é traçado a partir de uma hipótese do passo 3. Observe abaixo que ele pode ter alternativas dentro dele mesmo caso algo dê errado na própria hipótese selecionada, conforme o que for sendo obtido na resolução.
 
 > [!NOTE]
 > Como o sistema operacional era Windows 10 o plano, obviamente, deve contar com as ferramentas que este SO tem e não com outras exclusivas de outros SOs. Ou seja, o contexto interfere no plano e consequentemente na resolução.
@@ -288,7 +288,7 @@ Uma matriz de testes fornece de forma mais rápida e resumida os resultados dos 
 
 | Componente Analisado | Hipótese do Problema | Teste/Procedimento Executado | Resultado do Teste | Status |
 | :--- | :--- | :--- | :--- | :---: |
-| **Bateria Principal** | Travamento ou falha temporária no circuito de controle de carga. | Reset de energia da bateria via *reset hole* e teste de carga na tomada. | Led indicando carregamento mas sem alteração na porcentagem de carga (permanece em 0%). | ❌ Falha |
+| **Bateria Principal** | Travamento ou falha temporária no circuito de controle de carga. | Reset de energia da bateria via *reset hole* e teste de carga na tomada. | Led indicando carregamento, mas sem alteração na porcentagem de carga (permanece em 0%). | ❌ Falha |
 | **Bateria Principal (via SO)** | Degradação química severa ou perda de comunicação com o BMS. | Consultar relatórios `batteryreport` e `energy` do Windows. | Sem registros recentes no `batteryreport` e capacidade retida em apenas 35% no último carregamento total no `energy`. | ❌ Falha |
 | **Carregador** | Mau contato, rompimento interno ou tensão fora da tolerância (±5%). | Inspeção visual e aferição da tensão DC com multímetro. | Visualmente íntegro; tensão aferida de 19,49 V (dentro da faixa de 18,05 V a 19,95 V). | ✅ OK |
 | **Pilha CMOS (Original)** | Célula descarregada comprometendo a retenção da BIOS. | Medir tensão da pilha CR2032 com multímetro. | Tensão em 0 V (totalmente descarregada). | ❌ Falha |
@@ -303,7 +303,7 @@ Uma matriz de testes fornece de forma mais rápida e resumida os resultados dos 
 Seguindo o plano, realizou-se o reset da bateria. Para tal procedimento, um objeto recomendado a ser introduzido é um clipe de papel (de preferência com o arame com uma ponta reta). O equipamento deve estar desconectado do adaptador de energia e totalmente desligado. O clipe deve ser inserido até alcançar o componente e pressionado (sem forçar) por 5 segundos. Depois, esperar mais alguns segundos, para dissipar energia, e então conectar a fonte ao notebook e ligá-lo.
 
 > [!WARNING]
-> Pressionar apenas levemente. Nesse modelo, a microchave (*micro-switch*) interna não oferece retorno tátil ("clique" mecânico) perceptível ao toque, mas aciona sem necessidade de força. Pressionar em excesso pode danificar.
+> Pressionar apenas levemente. Nesse modelo, a micro chave (*micro-switch*) interna não oferece retorno tátil ("clique" mecânico) perceptível ao toque, mas aciona sem necessidade de força. Pressionar em excesso pode danificar.
 
 <div align="center">
   <br />
@@ -407,7 +407,7 @@ O teste no carregador se concentrou em checar se ele realmente fornece 19 volts 
 > ⚠️ **Protocolo de segurança para medir a tensão da fonte:**
 > - Trabalhar em superfície seca, estável e não condutora.
 > - Inspecionar a fonte, o cabo e o conector P4; não utilizar se houver danos.
-> - Configurar o multímetro em tensão contínua (V⎓), na escala superior a que será medida o mais próximo do valor (se abaixo do que será medido, por exemplo 2 V para medir 19 V, pode estragar o equipamento — estando acima não há problema), com ponta preta em COM e vermelha em V/Ω.
+> - Configurar o multímetro em tensão contínua (V⎓), na escala superior a que será medida o mais próximo do valor (se abaixo do que será medido, por exemplo, 2 V para medir 19 V, pode estragar o equipamento — estando acima não há problema), com ponta preta em COM e vermelha em V/Ω.
 > - Confirmar a tensão nominal e a polaridade indicadas na etiqueta.
 > - Não alterar a escala de medição durante a aferição.
 > - Evitar encostar simultaneamente os contatos positivo e negativo, prevenindo curto-circuito.
@@ -834,4 +834,4 @@ Problema não persistiu, podendo ser documentado.
   <b><big><a href="#topo">⬆️ Voltar ao Topo</a></big></b> &nbsp;|&nbsp;
   <b><big><a href="../README.md">⬅️ Voltar ao Índice Geral do Repositório</a></big></b> &nbsp;|&nbsp;
   <b><big><a href="knowledge-base.md">➡️ Base de Conhecimento Técnica</a></big></b>
-</p>  
+</p>

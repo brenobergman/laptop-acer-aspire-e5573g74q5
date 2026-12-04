@@ -1,5 +1,6 @@
 <a id="topo"></a>
-# Base de Conhecimento Técnica (Knowledge Base) #01	Falha de Inicialização, troca de bateria
+
+# Base de Conhecimento Técnica (Knowledge Base) **KB-HW-202607-01**	Falha de Inicialização e bateria
 
 <p align="center">
   <b><big><a href="../README.md">⬅️ Voltar ao Índice Geral do Repositório</a></big></b> &nbsp;|&nbsp; <b><big><a href="troubleshooting-process.md">➡️ Processo de resolução</a></big></b>
@@ -10,8 +11,8 @@
 
 Esta é a documentação que apresenta o incidente de uma forma conscisa para rápida consulta.
 
-### **CÓDIGO DO ARTIGO:** 01
-### **TÍTULO:** Falha de Inicialização com erro `NO BOOTABLE DEVICE` e problema de bateria
+**CÓDIGO DO ARTIGO:** 01
+**TÍTULO:** Falha de Inicialização com erro `NO BOOTABLE DEVICE` e problema de bateria
 
 |   |   |
 |:---:|:---|
@@ -28,7 +29,6 @@ Esta é a documentação que apresenta o incidente de uma forma conscisa para r�
 | **AMBIENTE AFETADO** | Notebook com bateria em fim de vida útil e sistema operacional instalado para inicialização em modo Legacy (BIOS), enquanto o firmware está configurado para inicialização em modo UEFI por padrão. |
 | **CAUSA RAIZ** | Bateria principal no fim da vida útil, não retendo carga e não permitindo preservação das configurações da BIOS. |
 
-```
 SOLUÇÃO DEFINITIVA:
 
 1. Substituição da bateria:
@@ -55,7 +55,7 @@ SOLUÇÃO DEFINITIVA:
 
 1.11. Realizar os testes de autonomia e funcionamento com o carregador desconectado. 
 
-1.12. Executar a calibração da bateria por 2 vezes ou conforme orietado pela fabricante da bateria.
+1.12. Executar a calibração da bateria por 2 vezes ou conforme orietado pelo fabricante da bateria.
 
 2. Convertendo o formato do disco:
   
@@ -76,13 +76,13 @@ SOLUÇÃO DEFINITIVA:
 RESULTADO: 
 
 Equipamento inicializando normalmente sem nenhuma necessidade de intervenção e sem precisar estar sempre conectada à tomada. 
-```
 
-```
+
+
 TAGS DE BUSCA: notebook, inicializacao, erro no bootable device, mbr, gpt, bateria, acer aspire e5573g
 CHAMADOS RELACIONADOS: #10492, #10521, #10603
 HISTÓRICO DE REVISÕES:
-```
+
 
 >[!NOTE]
 >Mas os passos para chegar a esses dados são os descritos em **Passos da Resolução**, que de fato foram usados para resolver este problema. 

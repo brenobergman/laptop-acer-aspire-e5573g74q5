@@ -748,9 +748,42 @@ Os testes comprovaram a integridade de outros componentes que poderiam ser poss�
 
 No entanto, um possível problema secundário foi optado por não seguir em frente com testes/intervenções, por enquanto. As configurações do BIOS/UEFI e relógio (RTC) não foram mantidas somente conectada uma pilha CR2032 saudável, quando a bateria principal desconectada. Mas por se tratar de um problema irrelevante diante da estabilidade comprovada da nova bateria, foi decidido fazer a contenção segura de não aprofundar nesse ponto.
 
-<!-- Explicar uso correto da bateria para previnir desgaste e meximizar vida útil. -->
+### Recomendação preventiva 1: conservação da bateria de íons de lítio
 
-### Recomendação preventiva 1: 
+Com a troca da bateria por uma nova é importante seguir as recomendações para que ela dure um tempo considerável e o investimento valha a pena.
+
+> [!WARNING]
+> Cada química de bateria tem sua especificidade. Portanto, essas recomendações valem para esta química mencionada, mas pode não valer para outra.
+
+Para prolongar a vida útil da bateria recarregável de **íons de lítio** recomenda-se adotar os seguintes cuidados:
+
+1. **Manter a carga preferencialmente entre 20% e 80%:** conectar o carregador quando a carga estiver próxima de 20%–30% e interromper o carregamento **manualmente** ao atingir aproximadamente 80%.
+
+> [!NOTE]
+> Uma vez que este modelo não possui configuração de limite automático de carga, a operação de manter dentro desse limite é feita manualmente. 
+
+2. **Evitar descargas profundas:** não aguardar o esgotamento completo da bateria para iniciar o carregamento. Descargas frequentes até níveis muito baixos aceleram seu desgaste.
+
+3. **Evitar permanência prolongada em 100%:** quando possível, não manter a bateria completamente carregada por períodos prolongados, especialmente em ambientes quentes.
+
+4. **Controlar a temperatura:** utilizar o notebook em superfícies que permitam ventilação adequada, manter as saídas de ar desobstruídas e evitar exposição ao sol ou a fontes de calor.
+
+5. **Evitar ciclos completos desnecessários:** não realizar descargas completas periódicas para prolongar a vida útil. A calibração deve ser considerada somente quando houver problemas de precisão na indicação do nível de carga.
+
+6. **Armazenamento prolongado:** caso o notebook permaneça sem utilização por um período extenso, deixar a bateria com aproximadamente 50% de carga, desligar o equipamento e armazená-lo em local fresco e seco.
+
+> [!NOTE]
+> Resumo recomendações de percentual de carga:
+>
+> **Observação:** as recomendações de percentual de carga são referências para reduzir o desgaste químico, não limites obrigatórios. A bateria possui envelhecimento natural mesmo quando não utilizada, e sua capacidade diminui gradualmente ao longo do tempo.
+>
+> | Nível de carga	| Orientação |
+> | :--- | :--- |
+> | 0%–10%	| Evitar. Descargas muito profundas aumentam o desgaste. |
+> | 10%–20% |	Procurar conectar o carregador. |
+> | 20%–80% |	Faixa recomendada. Boa faixa para uso cotidiano.
+> | 80%–90% |	Aceitável quando necessário. |
+> | 90%–100% |	Reservar preferencialmente para situações em que seja necessária maior autonomia. |
 
 ### Recomendação preventiva 2: padronização para boot UEFI
 
@@ -809,41 +842,55 @@ No entanto, um possível problema secundário foi optado por não seguir em fren
 
 ## 📚 Referências & links úteis
 
-- Resposta da Acer sobre “No Bootable Device” na inicialização.: https://community.acer.com/pt/kb/articles/94-mensagem-de-erro-nenhum-dispositivo-de-arranque
+### Inicialização
 
-- Instruções do Google para pesquisa avançada: https://support.google.com/websearch/answer/2466433
+* Erro "No Bootable Device" — Acer: orientação do fabricante sobre a mensagem de erro durante a inicialização. ----> https://community.acer.com/pt/kb/articles/94-mensagem-de-erro-nenhum-dispositivo-de-arranque
 
-- Artigo na comunidade da Acer sobre BIOS e UEFI e seus formatos de arquivo: https://community.acer.com/en/discussion/271870/uefi-bios-mbr-gpt-disks-and-multi-boot 
+* BIOS, UEFI, MBR, GPT e inicialização múltipla — Acer Community: discussão sobre os conceitos e formatos relacionados à inicialização. ----> https://community.acer.com/en/discussion/271870/uefi-bios-mbr-gpt-disks-and-multi-boot
 
-- Comparação entre UEFI e Legacy (BIOS) da comunidade da Microsoft: https://learn.microsoft.com/pt-br/answers/questions/4199903/uefi-ou-legacy-windows-10 
+* UEFI ou Legacy — Microsoft Q&A: discussão sobre os modos de inicialização. ----> https://learn.microsoft.com/pt-br/answers/questions/4199903/uefi-ou-legacy-windows-10
 
-- Resposta da Acer sobre como resetar a bateria do notebook: https://community.acer.com/pt/kb/articles/75-reset-da-bateria-interna 
+* MBR2GPT — Microsoft: documentação oficial da ferramenta de conversão de discos MBR para GPT. ----> https://learn.microsoft.com/pt-br/windows/deployment/mbr-to-gpt
 
-- Documentação oficial da Microsoft sobre comandos com `powercfg`: https://learn.microsoft.com/pt-br/windows-hardware/design/device-experiences/powercfg-command-line-options
+* Conversão de Legacy para UEFI: demonstração em vídeo do procedimento. ----> https://www.youtube.com/watch?v=qagvw8iRPJ4
 
-- Resposta da Acer sobre a troca da bateria CMOS: https://community.acer.com/pt/kb/articles/14725-substituicao-da-bateria-cmos 
+### BIOS, RTC e CMOS
 
-- Estudo do circuito RTC (Real Time Clock): https://www.youtube.com/watch?v=WaeN5INrzFE 
+* Substituição da bateria CMOS — Acer: orientação do fabricante para substituição da bateria. ----> https://community.acer.com/pt/kb/articles/14725-substituicao-da-bateria-cmos
 
-- Problema parecido de não estar guardando as configurações da BIOS: https://www.youtube.com/watch?v=xP1v34YLTew 
+* Estudo do circuito RTC (Real Time Clock): material em vídeo sobre o funcionamento do circuito. ----> https://www.youtube.com/watch?v=WaeN5INrzFE
 
-- Vídeo sobre como verificar o cabo de alimentação e a bateria CMOS com multímetro: https://www.youtube.com/watch?v=ZKvkLKaF8tk 
+* Problema de perda das configurações da BIOS: exemplo de ocorrência semelhante. ----> https://www.youtube.com/watch?v=xP1v34YLTew
 
-- Vídeo sobre como gerar o relatório da bateria pelo prompt de comando: https://www.youtube.com/watch?v=zY4uOIsIQzw 
+* Verificação por multímetro do carregador e da bateria CMOS: demonstração de procedimentos de medição. ----> https://www.youtube.com/watch?v=ZKvkLKaF8tk
 
-- Nota da Asus sobre descarga eletrostática na manutenção de dispositivos: https://www.asus.com/br/support/faq/1045590/ 
+### Bateria e alimentação
 
-- Referência para desmontagem do notebook: https://www.youtube.com/watch?v=iur6mcvka_4 
+* Reset da bateria interna — Acer: procedimento recomendado pelo fabricante. ---> https://community.acer.com/pt/kb/articles/75-reset-da-bateria-interna
 
-- Processo de calibragem da nova bateria, pela bringIT: https://suporte.bringit.com.br/hc/pt-br/articles/200970947-Como-calibrar-a-bateria-do-meu-notebook 
+* Powercfg — Microsoft: documentação oficial dos parâmetros e comandos da ferramenta de gerenciamento de energia. ----> https://learn.microsoft.com/pt-br/windows-hardware/design/device-experiences/powercfg-command-line-options
 
-- Artigo sobre conserto de baterias de notebook e sobre medição delas: https://www.batteryuniversity.com/article/bu-911-how-to-repair-a-laptop-battery 
+* Relatório de bateria pelo Windows: demonstração de como gerar o relatório utilizando o Prompt de Comando. ----> https://www.youtube.com/watch?v=zY4uOIsIQzw
 
-- Documentação oficial da Microsoft sobre a ferramenta MBR2GPT: https://learn.microsoft.com/pt-br/windows/deployment/mbr-to-gpt
+* Calibragem de bateria de notebook — bringIT: orientações sobre o processo de calibragem. ----> https://suporte.bringit.com.br/hc/pt-br/articles/200970947-Como-calibrar-a-bateria-do-meu-notebook
 
-- Como converter de legacy para UEFI: https://www.youtube.com/watch?v=qagvw8iRPJ4 
+* Como reparar baterias de notebook — Battery University: artigo técnico sobre baterias de notebooks e seus métodos de avaliação. ----> https://www.batteryuniversity.com/article/bu-911-how-to-repair-a-laptop-battery
 
-- mAh ou Wh para compra de bateria: https://batteryswapstation.com/pt/mah-vs-wh/
+* mAh ou Wh na escolha de uma bateria: explicação sobre as unidades de capacidade energética. ----> https://batteryswapstation.com/pt/mah-vs-wh/
+
+* Prolongamento da vida útil de baterias de íons de lítio — Battery University: material sobre conservação e degradação de baterias. ----> https://www.batteryuniversity.com/article/bu-808-how-to-prolong-lithium-based-batteries
+
+* Cuidados com a bateria no Windows — Microsoft: recomendações para prolongar a vida útil da bateria. ----> https://support.microsoft.com/pt-br/windows/experience/power-battery/caring-for-your-battery-in-windows
+
+### Desmontagem e segurança
+
+* Descarga eletrostática (ESD) — ASUS: recomendações de segurança durante a manutenção de dispositivos eletrônicos. ----> https://www.asus.com/br/support/faq/1045590
+
+* Desmontagem do notebook: referência em vídeo para o procedimento de desmontagem do equipamento. ----> https://www.youtube.com/watch?v=iur6mcvka_4
+
+### Pesquisa técnica
+
+* Pesquisa avançada do Google: documentação sobre operadores e recursos de pesquisa para encontrar informações mais específicas. ----> https://support.google.com/websearch/answer/2466433
 
 ---
 

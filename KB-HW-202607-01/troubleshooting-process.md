@@ -49,6 +49,7 @@ flowchart TD
 * **[5. Implementar o plano](#implementar-plano)**
 * **[6. Observar resultados & verificar](#observar-resultados-verificar)**
 * **[7. O problema foi resolvido?](#problema-resolvido)**
+* **[8. Documentar os resultados](#documentar)**
 * **[Conclusão](#conclusao)**
 * **[Referências](#referencias)**
 
@@ -529,7 +530,7 @@ Uma vez tendo acesso à placa, depois de desconectar o fio dos alto-falantes, o 
 Os em destaque acima são os que tem maior importância na escolha da nova ou que devem ser iguais ou mais próximos possíveis da original. Uma diferente fisicamente pode impedir o fechamento da tampa traseira ou nem conectar. A tensão diferente pode comprometer o circuito ou não funcionar corretamente, ou nem ligar, se abaixo da tensão original. O fabricante também pode fornecer uma tolerância do quanto acima ou abaixo de um valor é compatível.
 
 > [!NOTE]
-> Depois de retirada a bateria antiga, tentou verificar sua tensão pelos fios das extremidades. Mas **há um processo correto**, ela pode estar bloqueada e então não indicar nada. E foi o que ocorreu. Esse teste foi realizado sem consulta porque o **componente seria descartado** e se tinha a noção dos polos positivo e negativo serem na extremidade. O site https://www.batteryuniversity.com/article/bu-911-how-to-repair-a-laptop-battery consultado após não obter nenhuma leitura no multímetro, fornece um detalhamento melhor sobre o assunto. Mas as melhores comprovações de problema na bateria foram as registradas nesse processo.
+> Depois de retirada a bateria antiga, foi feita a tentativa de medição nos terminais externos, mas não apresentou leitura. Como o procedimento não foi realizado com documentação técnica específica da pinagem e do circuito de proteção, o resultado foi considerado inconclusivo e não utilizado como evidência principal do diagnóstico. **Há um processo correto**, ela pode estar bloqueada e então não indicar nada. O site https://www.batteryuniversity.com/article/bu-911-how-to-repair-a-laptop-battery fornece um detalhamento melhor sobre o assunto. Mas as melhores comprovações de problema na bateria foram as registradas nesse processo.
 
 > [!NOTE]
 > A regra mais segura é adquirir uma bateria o mais próxima possível da original, o que não exige que todos os valores numéricos sejam idênticos. A tabela abaixo resume as principais especificações:
@@ -740,6 +741,32 @@ Esta é a parte onde se decide iterar ou não no processo. Como o notebook estav
 
 Problema não persistiu, podendo ser documentado.
 
+<a id="documentar"></a>
+
+## 8. Documentar os resultados
+
+O passo 8 é a documentação do problema, das informações importantes dele e o desfecho.
+
+Essencialmente, uma documentação deve conter:
+* O **problema** original.
+* Os **passos** realizados para a resolução.
+* O **resultado**.
+
+> [!NOTE]
+> A documentação em formato de base de conhecimento técnica neste repositório está em:
+> <a href="knowledge-base.md"><strong>➡️ Base de Conhecimento Técnica</strong></a>
+
+> [!NOTE]
+> **Importância da documentação de troubleshooting em suporte de TI**
+>
+> - **Rastreabilidade:** Mantém o histórico dos problemas, procedimentos e soluções aplicadas.
+> - **Reutilização do conhecimento:** Facilita a resolução de problemas semelhantes no futuro.
+> - **Eficiência:** Reduz retrabalho, testes desnecessários e tempo de diagnóstico.
+> - **Padronização:** Promove consistência nos procedimentos técnicos.
+> - **Continuidade do suporte:** Facilita a transferência de informações entre profissionais.
+> - **Validação:** Registra evidências de que a solução foi eficaz e o equipamento está funcionando adequadamente.
+> - **Desenvolvimento profissional:** Demonstra capacidade de investigação, raciocínio lógico, organização e comunicação técnica.
+
 <a id="conclusao"></a>
 
 ## Conclusão
@@ -817,28 +844,6 @@ Para prolongar a vida útil da bateria recarregável de **íons de lítio** reco
 > | BitLocker | A proteção deve estar suspensa, caso esteja habilitado |
 > | Firmware | Deve oferecer suporte à inicialização UEFI |
 > | Inicialização após conversão | O firmware deve ser configurado para inicializar em UEFI |
-
-> [!NOTE]
-> **O passo 8 é a própria documentação.**
->
-> Essencialmente, uma documentação deve conter:
-> * O **problema** original.
-> * Os **passos** realizados para a resolução.
-> * O **resultado**.
->
-> A documentação em formato de base de conhecimento técnica neste repositório está em:
-> <a href="knowledge-base.md"><strong>➡️ Base de Conhecimento Técnica</strong></a>
-
-> [!NOTE]
-> **Importância da documentação de troubleshooting em suporte de TI**
->
-> - **Rastreabilidade:** Mantém o histórico dos problemas, procedimentos e soluções aplicadas.
-> - **Reutilização do conhecimento:** Facilita a resolução de problemas semelhantes no futuro.
-> - **Eficiência:** Reduz retrabalho, testes desnecessários e tempo de diagnóstico.
-> - **Padronização:** Promove consistência nos procedimentos técnicos.
-> - **Continuidade do suporte:** Facilita a transferência de informações entre profissionais.
-> - **Validação:** Registra evidências de que a solução foi eficaz e o equipamento está funcionando adequadamente.
-> - **Desenvolvimento profissional:** Demonstra capacidade de investigação, raciocínio lógico, organização e comunicação técnica.
 
 ---
 

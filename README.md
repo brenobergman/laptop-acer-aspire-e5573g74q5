@@ -51,6 +51,9 @@ Cada artigo deste repositório segue um identificador único no formato **`KB-[C
 
 ### Detalhamento das Categorias (`[CAT]`)
 
+> [!NOTE]
+> A categoria representa o assunto principal do artigo, não necessariamente todos os componentes envolvidos. Por exemplo, se a causa de um problema era no hardware e este levava a um problema no software, então a classificação será `HW`.
+
 | Sigla | Categoria | Escopo |
 | --- | --- | --- |
 | **`UPG`**	| Upgrade / Melhoria Planejada	| Aprimoramento por substituição/adição de peça/software. |
@@ -65,7 +68,8 @@ Cada artigo deste repositório segue um identificador único no formato **`KB-[C
 
 > **Exemplo prático:** O código **`KB-HW-202607-01`** representa o **1º artigo** de incidente da categoria **Hardware (`HW`)** criado em **julho de 2026 (`202607`)** (pasta: `kb-hw-202607-01/`).
 
-
+> [!NOTE]
+> O formato de data adotado é conforme o padrão internacional ISO 8601 `AAAA-MM-DD` (ano com 4 dígitos, mês com 2 e dia com 2). Por exemplo: `2026-12-05` (cinco de dezembro de dois mil e vinte e seis).
 
 ## 📂 Índice de Incidentes & Operações
 
@@ -81,10 +85,9 @@ Pendências e melhorias programadas para o ciclo de vida do equipamento:
 
 | Código Previsto | Tipo | Descrição / Escopo | Origem | Status |
 | :--- | :--- | :--- | :--- | :--- |
-| **KB-HW-????-??** | Incidente / Preventiva | **Inspeção e testes no circuito responsável por preservar as configurações do modo de inicialização e a hora do BIOS/UEFI:** Falha na retenção das configurações do BIOS/UEFI e relógio (RTC) somente pela pilha CR2032, quando a bateria principal está desconectada. | Identificado em `KB-HW-202607-01` | 🟡 Pendente |
-| **KB-UPG-????-??** | Upgrade | **Migração de armazenamento (HDD → SSD):** Substituição do disco mecânico de 1 TB por SSD SATA III e instalação limpa do sistema. | Planejamento do ativo | 🟡 Pendente |
+| **KB-UPG-XXXX-XX** | Upgrade | **Migração de armazenamento (HDD → SSD):** Substituição do disco mecânico de 1 TB por SSD SATA III e instalação limpa do sistema. | Planejamento do ativo | 🟡 Pendente |
 
-
+---
 
 ## 🔗 Mídias e Contato Profissional
 

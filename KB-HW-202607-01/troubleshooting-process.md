@@ -272,7 +272,7 @@ Do 1 ao 3 são feitas ações para garantir que é a bateria. Ao completar o pas
     - 5.3. Medir tensão da pilha CMOS (critério de aprovação: próxima à tensão nominal de 3 V) e substituí-la caso esteja descarregada.
     - 5.4. Instalar nova bateria principal compatível, reconfigurar o modo de boot (`Legacy`) na BIOS e testar operação e retenção das configurações após desligamento completo sem tomada.
     - 5.5. Caso as configurações da BIOS ainda não sejam preservadas mesmo com ambas as baterias novas:
-        - 5.5.1. Avaliar se a falha compromete o uso principal após a instalação da bateria principal ou se exige intervenção invasiva na placa-mãe (circuito RTC/diodo) para decidir entre contenção segura ou escalonamento.
+        - 5.5.1. Avaliar se a falha compromete o uso principal após a instalação da bateria principal ou se exige intervenção invasiva na placa-mãe para decidir entre contenção segura ou escalonamento.
 6. Caso os testes iniciais descartem as baterias e apontem outro componente:
     - 6.1. Retornar à etapa de identificação de causa provável (Passo 3).
     - 6.2. Registrar novos sintomas/medições e abrir uma nova hipótese de falha.
@@ -453,7 +453,7 @@ Antes de qualquer intervenção de desmontagem do notebook, devem ser seguidos c
 >   - Trabalhar em uma superfície rígida, limpa e seca, evitando carpete ou tapete.
 >   - Evitar roupas que acumulem eletricidade estática, como lã e tecidos sintéticos.
 >   - Se disponível, utilizar pulseira, manta e luvas antiestática (ESD).
->   - Preferencialmente, ficar descalço para reduzir o acúmulo de carga eletrostática, especialmente em piso adequado (não carpetado).
+>   - Preferencialmente, ficar descalço para reduzir o acúmulo de carga eletrostática, especialmente em piso adequado (não acarpetado).
 >   - Antes de tocar nos componentes internos, descarregar a eletricidade estática do corpo segurando em um objeto metálico devidamente aterrado por um tempo.
 >   - Evitar movimentos desnecessários, atrito com roupas e deslocamentos durante o procedimento.
 >   - Desconectar a bateria interna da placa-mãe antes de iniciar sua remoção.
@@ -529,7 +529,9 @@ Uma vez tendo acesso à placa, depois de desconectar o fio dos alto-falantes, o 
 Os em destaque acima são os que tem maior importância na escolha da nova ou que devem ser iguais ou mais próximos possíveis da original. Uma diferente fisicamente pode impedir o fechamento da tampa traseira ou nem conectar. A tensão diferente pode comprometer o circuito ou não funcionar corretamente, ou nem ligar, se abaixo da tensão original. O fabricante também pode fornecer uma tolerância do quanto acima ou abaixo de um valor é compatível.
 
 > [!NOTE]
->
+> Depois de retirada a bateria antiga, tentou verificar sua tensão pelos fios das extremidades. Mas **há um processo correto**, ela pode estar bloqueada e então não indicar nada. E foi o que ocorreu. Esse teste foi realizado sem consulta porque o **componente seria descartado** e se tinha a noção dos polos positivo e negativo serem na extremidade. O site https://www.batteryuniversity.com/article/bu-911-how-to-repair-a-laptop-battery consultado após não obter nenhuma leitura no multímetro, fornece um detalhamento melhor sobre o assunto. Mas as melhores comprovações de problema na bateria foram as registradas nesse processo.
+
+> [!NOTE]
 > A regra mais segura é adquirir uma bateria o mais próxima possível da original, o que não exige que todos os valores numéricos sejam idênticos. A tabela abaixo resume as principais especificações:
 >
 > | Característica | Recomendação |
@@ -553,7 +555,7 @@ Os em destaque acima são os que tem maior importância na escolha da nova ou qu
 > [!CAUTION]
 > Wh facilita comparar a energia, mas não substitui a verificação de compatibilidade de tensão, química, formato e especificações elétricas. Duas baterias com os mesmos Wh não são necessariamente intercambiáveis.
 
-A melhor encontrada na cotação, em relação a preço e a confiabilidade da marca, foi uma da bringIT de 500 mAh a menos. Esse _tradeoff_ em relação a comodidade e autonomia foi irrelevante, pois antes o usuário não tinha nenhum dos dois, ou seja, mesmo com a capacidade um pouco menor (20%) será vantajoso não precisar estar todo momento na tomada e ainda com o risco de perder algum trabalho caso acabasse a energia da casa.
+A melhor encontrada na cotação, em relação a preço e a confiabilidade da marca, foi uma da bringIT de 500 mAh a menos. Esse _tradeoff_ em relação à comodidade e autonomia foi irrelevante, pois antes o usuário não tinha nenhum dos dois, ou seja, mesmo com a capacidade um pouco menor (20%) será vantajoso não precisar estar todo momento na tomada e ainda com o risco de perder algum trabalho caso acabasse a energia da casa.
 
 <div align="center">
   <br />
@@ -631,9 +633,9 @@ Após o procedimento, o notebook ligou e retomou a sessão hibernada (a ação c
 > [!NOTE]
 > **Desvio controlado na ordem de execução:** Embora o plano previsse a validação conjunta após a chegada da bateria principal, a pilha CMOS (CR2032) foi medida e substituída antecipadamente durante o período de espera pela entrega da bateria principal, aproveitando que o notebook já estava desmontado.
 
-Feita a aferição da tensão da pilha CR2032 original fora do soquete (com o multímetro na escala de tensão contínua), constatou-se 0 V. Ela foi substituída por uma célula nova (~3 V) e realizou-se um teste parcial de salvamento da BIOS apenas com a nova pilha CMOS instalada (sem a bateria principal conectada). O resultado foi que, mesmo com uma célula nova instalada no soquete, o horário e as configurações da BIOS não eram mantidos após remover a fonte.
+Feita a aferição da tensão da pilha CR2032 original fora do soquete (com o multímetro na escala de tensão contínua), constatou-se 0 V. Ela foi substituída por uma célula nova (~3 V) e realizou-se um teste parcial de salvamento da BIOS apenas com a nova pilha CMOS instalada (**sem a bateria principal conectada**). O resultado foi que, mesmo com uma célula nova instalada no soquete, o horário e as configurações da BIOS não eram mantidos após remover a fonte.
 
-Uma pesquisa foi feita para se ter uma resposta acerca disso, entender o porquê e se possível solucionar. Dois vídeos do canal "Disk Rekuperar - Rodrigo Lacerda" (https://www.youtube.com/watch?v=WaeN5INrzFE e https://www.youtube.com/watch?v=xP1v34YLTew) abordaram algumas possibilidades. Pode ser um diodo, o cristal de 32 kHz, dentre outras causas. 
+Uma pesquisa foi feita para se ter uma resposta acerca disso, entender o porquê e se possível solucionar. Dois vídeos do canal "Disk Rekuperar - Rodrigo Lacerda" (https://www.youtube.com/watch?v=WaeN5INrzFE e https://www.youtube.com/watch?v=xP1v34YLTew) abordaram algumas possibilidades, dentre elas: um diodo, um cristal de 32 kHz. 
 
 <div align="center">
   <br />
@@ -685,16 +687,17 @@ Como uma segundo opinião, consultou-se duas IAs, Gemini (do Google) e ChatGPT (
   <p>&nbsp;</p>
 </div>
 
-Ambas as IAs apontaram que a bateria principal pode influenciar o comportamento do circuito mesmo com uma pilha CMOS nova, dependendo do projeto da placa. Portanto, o resultado observado pode refletir o funcionamento esperado naquela condição específica, e não necessariamente um defeito isolado.
+Ambas as IAs apontaram que a bateria principal pode influenciar o comportamento do circuito mesmo com uma pilha CMOS nova, dependendo do projeto da placa. Portanto, o resultado observado pode refletir o funcionamento esperado naquela condição específica, e não necessariamente um defeito.
 
 Ainda assim, há uma ressalva importante: o teste ocorreu apenas sem a bateria principal conectada, sem comparar com a bateria antiga conectada. Assim, não é possível afirmar se a presença de uma bateria degradada alteraria o comportamento da retenção com uma pilha CR2032 nova.
 
-Ao final dessa etapa, optou-se por não aprofundar essa investigação secundária neste reparo, embora a pilha CR2032 tenha sido substituída. Avançar nesse ponto exigiria diagnóstico avançado **fora do escopo atual** e possível intervenção na placa-mãe (como **soldagem**). Como o equipamento voltou a operar normalmente após a troca da bateria principal e o sintoma residual não comprometia o uso principal, além da possibilidade de nem ser um problema, a **decisão por análise de risco-benefício (triage / contenção segura) foi não intervir nesse ponto secundário**.
-
+Ao final dessa etapa, optou-se por não aprofundar essa investigação secundária neste reparo, embora a pilha CR2032 tenha sido substituída. Avançar nesse ponto exigiria diagnóstico avançado **fora do escopo atual** e possível intervenção na placa-mãe (como **soldagem**). Como o equipamento voltou a operar normalmente sapós a troca da bateria principal, o sintoma residual não comprometia o uso principal e a possibilidade de ser o esperado no projeto do circuito, a **decisão por análise de risco-benefício (triage / contenção segura) foi não intervir nesse ponto secundário**.
 
 > [!IMPORTANT]
-> **Decisão Técnica — Não intervenção em defeito secundário:**  
-> O possível defeito observado não afeta a estabilidade, a segurança nem o uso principal do dispositivo. Como poderia ser algo normal e se fosse de fato defeito sua correção demandaria provavelmente retrabalho invasivo com soldagem — fora do escopo seguro para este atendimento — priorizou-se a preservação da integridade da placa após a resolução da falha principal pela troca da bateria principal.
+> **Decisão Técnica — Não intervenção em comportamento secundário:**  
+> O que foi observado não afeta a estabilidade, a segurança nem o uso principal do dispositivo. Portanto, testes e possível intervenção não compensam devido à **irrelevância** do caso observado frente a solução já encontrada.
+
+Importante destacar que enquanto a bateria principal não chegou e não se tinha a confirmação da solução por meio dela, ainda assim, não foi tomado esse problema secundário como causa raiz principal. Isso porque fora constatado o fim da vida útil da bateria em paralelo com o surgimento do problema, ou seja, a forte relação da bateria nele.
 
 <a id="observar-resultados-verificar"></a>
 
@@ -737,16 +740,17 @@ Esta é a parte onde se decide iterar ou não no processo. Como o notebook estav
 
 Problema não persistiu, podendo ser documentado.
 
-
 <a id="conclusao"></a>
 
 ## Conclusão
 
 O efeito, advindo com o tempo, de aparecer a mensagem de `No Bootable Device` foi decorrente do fim da vida útil da bateria principal do notebook. Por isso que ele se apresentou mais intensivamente nos últimos tempos em que a bateria já não estava com suas células retendo energia e predominou quando ela já nem tinha uma resposta ao carregamento (porcentagem sem mudança de 0% e desligamento do notebook se desconectado da alimentação). 
 
-Os testes comprovaram a integridade de outros componentes que poderiam ser possíveis causas e então a substituição foi pautada por eles. Isso foi importante para garantir a validade da troca do componente antes de o realizar. O resultado após a substituição confirmou todo o diagnóstico pela estabilidade do aparelho. 
+Porém, a bateria principal pode não ser o componente-chave no circuito que preserva as configurações do BIOS/UEFI, mas **"fornece a condição de alimentação necessária para que o sistema do E5-573G preserve corretamente o estado/configuração durante determinados estados de desligamento"**[^1].
 
-No entanto, um possível problema secundário foi optado por não seguir em frente com testes/intervenções, por enquanto. As configurações do BIOS/UEFI e relógio (RTC) não foram mantidas somente conectada uma pilha CR2032 saudável, quando a bateria principal desconectada. Mas por se tratar de um problema irrelevante diante da estabilidade comprovada da nova bateria, foi decidido fazer a contenção segura de não aprofundar nesse ponto.
+Os testes comprovaram a integridade de outros componentes que poderiam ser possíveis causas e então a substituição foi pautada nesse resultado. Isso foi importante para garantir a validade da troca do componente antes de o realizar. Após a substituição, confirmou todo o diagnóstico pela estabilidade do aparelho.
+
+No entanto, sobre um comportamento secundário foi optado por não seguir em frente com testes/intervenções, por enquanto. As configurações do BIOS/UEFI e relógio (RTC) não foram mantidas somente conectada uma pilha CR2032 saudável, quando a bateria principal desconectada. Mas por se tratar de uma situação irrelevante diante da estabilidade comprovada da nova bateria, foi decidido fazer a contenção segura de não aprofundar nesse ponto, apenas a tomada de nota acerca disto.
 
 ### Recomendação preventiva 1: conservação da bateria de íons de lítio
 
@@ -899,3 +903,12 @@ Para prolongar a vida útil da bateria recarregável de **íons de lítio** reco
   <b><big><a href="../README.md">⬅️ Voltar ao Índice Geral do Repositório</a></big></b> &nbsp;|&nbsp;
   <b><big><a href="knowledge-base.md">➡️ Base de Conhecimento Técnica</a></big></b>
 </p>
+
+
+<!-- 
+=============================================
+============= Notas de rodapé =============== 
+=============================================
+-->
+
+[^1]: Resposta da IA ChatGPT concluindo sobre a atuação da bateria principal no mantimento das configurações. Ver imagem 21 na seção 5. Implementar o plano > 4. Desmontagem e troca das baterias > 4.4 Troca da bateria CMOS.

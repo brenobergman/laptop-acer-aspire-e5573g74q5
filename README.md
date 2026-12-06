@@ -56,6 +56,7 @@ Cada artigo deste repositório segue um identificador único no formato **`KB-[C
 
 | Sigla | Categoria | Escopo |
 | --- | --- | --- |
+| **`PM`**	| Manutenção preventiva	| Limpeza, troca de pasta térmica, inspeções etc. |
 | **`UPG`**	| Upgrade / Melhoria Planejada	| Aprimoramento por substituição/adição de peça/software. |
 | **`HW`** | Hardware | Componentes físicos (bateria, fonte, memória, armazenamento e refrigeração). |
 | **`FW`** | Firmware / Boot | Configurações de BIOS/UEFI, POST, tabelas de partição (MBR/GPT) e inicialização. |
@@ -64,9 +65,9 @@ Cada artigo deste repositório segue um identificador único no formato **`KB-[C
 | **`SEC`** | Segurança | Medidas de proteção preventiva, controle de acesso, políticas locais, integridade de dados etc. |
 
 > [!NOTE]
-> **`UPG`** indica todos os procedimentos que **não são incidentes**, ou seja, não havia interrupção ou redução na qualidade do equipamento, mas se realizou uma operação focando em sua melhoria.
+> **`PM`** e **`UPG`** identificam intervenções planejadas com o objetivo de garantir estabilidade ou melhorar o equipamento por meio de operações, mas sem que exista necessariamente uma falha prévia.
 
-> **Exemplo prático:** O código **`KB-HW-202607-01`** representa o **1º artigo** de incidente da categoria **Hardware (`HW`)** criado em **julho de 2026 (`202607`)** (pasta: `kb-hw-202607-01/`).
+> **Exemplo prático:** O código **`KB-HW-202607-01`** representa o **1º artigo** de incidente da categoria **Hardware (`HW`)** criado em **julho de 2026 (`202607`)** (pasta: `KB-HW-202607-01/`).
 
 > [!NOTE]
 > O formato de data adotado é conforme o padrão internacional ISO 8601 `AAAA-MM-DD` (ano com 4 dígitos, mês com 2 e dia com 2). Por exemplo: `2026-12-05` (cinco de dezembro de dois mil e vinte e seis).
@@ -102,4 +103,4 @@ Pendências e melhorias programadas para o ciclo de vida do equipamento:
 =============================================
 -->
 
-[^1]: Processo de resolução incluído em específico ao incidente KB-HW-202607-01 **em específico** para mostrar o processo de resolução recomendado no curso da Cisco Networking Academy, *"IT Customer Support Basics"*.
+[^1]: Incluído ao incidente KB-HW-202607-01 **em específico** para mostrar o processo de resolução recomendado no curso da Cisco Networking Academy, *"IT Customer Support Basics"*.

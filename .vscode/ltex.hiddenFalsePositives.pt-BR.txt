@@ -1,1 +1,0 @@
-{"rule":"MORFOLOGIK_RULE_PT_BR","sentence":"^\\QInstalar nova bateria principal compatível, reconfigurar o modo de boot (\\E(?:Dummy|Ina|Jimmy-|Dummy-|Maniquí-|Maniquíes-|Atrapa-|Dummy\\+|Dummy's\\+)[0-9]+\\Q) na BIOS e testar operação e retenção das configurações após desligamento completo sem tomada.\\E$"}

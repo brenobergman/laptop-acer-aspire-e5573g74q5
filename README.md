@@ -1,4 +1,4 @@
-# 💻 Laboratório de Manutenção & Documentação de Incidentes | Acer Aspire E15
+# 💻 Laboratório de Manutenção & Documentação de Incidentes e Procedimentos | Acer Aspire E15
 
 ![Foco](https://img.shields.io/badge/Foco-Suporte_T%C3%A9cnico_%7C_Infraestrutura-blue)
 
